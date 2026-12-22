@@ -167,6 +167,18 @@ html[data-theme="light"] .hero-stan.stan-light, html[data-theme="light"] .guide-
   .banner-next { display: none; }
   .banner-row { padding: 6px 10px; }
 }
+@media (max-width: 480px) {
+  .banner-row { align-items: flex-start; padding: 6px 8px; }
+  .banner-title,
+  .banner-meta {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+  .banner-title { line-height: 1.2; }
+  .banner-meta { line-height: 1.35; }
+  .banner-meta span { white-space: nowrap; }
+}
 
 /* Stan cards (5.2, 5.3) */
 .layer-stan { background: radial-gradient(ellipse at 50% 40%, #272421, #151412 80%); }
