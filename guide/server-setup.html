@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Set up your server | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Set up your server" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html" />
+<meta property="og:url" content="https://stationbreak.tv/guide/server-setup.html" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Set up your server" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Set up your server","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/server-setup.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="set-up-your-server">Set up your server</h1>
+
+<h2 id="server-version">Server version</h2>
+
+<p>The app needs Jellyfin <strong>12.0 or later</strong> or Emby <strong>4.8 or later</strong>. An older server is refused with a message naming
+the version it needs. Jellyfin 10.x is not supported.</p>
+
+<p>The server must have finished its first-time setup (the setup wizard in the server’s web page).</p>
+
+<h2 id="connect">Connect</h2>
+
+<p>A fresh install opens on a welcome screen. Choose <strong>Get started</strong>. On the next screen, type the server’s address in <strong>Server address</strong>, then choose <strong>Test</strong>. The app does not search
+your network for servers. Any of these forms work:</p>
+
+<ul>
+  <li>a name and port: <code class="language-plaintext highlighter-rouge">jellyfin.local:8096</code></li>
+  <li>an IP address and port: <code class="language-plaintext highlighter-rouge">192.168.1.20:8096</code></li>
+  <li>a full address with a path: <code class="language-plaintext highlighter-rouge">https://media.example.com/jellyfin</code></li>
+</ul>
+
+<p>With no <code class="language-plaintext highlighter-rouge">http://</code> or <code class="language-plaintext highlighter-rouge">https://</code>, the app tries https first and then http. When a connection would not be encrypted,
+it may ask you first: see <a href="/guide/certificates.html">Certificates and http</a>. Testing the address sends no password.</p>
+
+<h2 id="sign-in">Sign in</h2>
+
+<p>Sign in with your server username and password. A Jellyfin server also offers <strong>Quick Connect</strong> (approve the code
+from another signed-in Jellyfin app or the web page). Quick Connect has to be turned on in the server’s settings; when
+it isn’t, the app says so and you use the password instead.</p>
+
+<p>Any account works, admin or not. The account must be allowed to play media: if the server refuses, ask whoever runs
+it to check that this account and this TV are allowed. The TV keeps only the sign-in token the server issues, stored
+encrypted, never the password. You can revoke that token from the server’s dashboard, under its devices list.</p>
+
+<h2 id="choose-libraries">Choose libraries</h2>
+
+<p>Pick which of the server’s libraries feed the channels. Change the choice later from the guide: <strong>Settings →
+Libraries</strong>. <strong>Settings → Update library</strong> reads the libraries again straight away.</p>
+
+<p>Channels are built from the metadata your server keeps for every title: genres, ratings, studios, tags and the like. The
+better your library’s metadata, the better the channels. Library names and folder layout don’t matter. If you made
+collections on your server, the built-in channels can use them: turn on <strong>Use my collections</strong> in <strong>Channels</strong>.</p>
+
+<p><strong>Anime and age ratings.</strong> Kids channels (numbers 34 to 66), <strong>Little Spirits</strong> (family anime, including Studio Ghibli) among them, only
+air titles that carry an age rating, and a title with no rating counts as adult. The AniList and AniDB plugins don’t
+write an age rating to Jellyfin, so a library whose anime comes only from them leaves Little Spirits empty. Add a
+metadata source that does write one, TMDb or TVDb, to the library’s metadata downloaders, then refresh the metadata.
+Titles that get a rating such as G, PG or TV-PG then fill the channel.</p>
+
+<h2 id="playback-and-transcoding">Playback and transcoding</h2>
+
+<p>The app plays files directly when the TV can decode them. When it can’t, it asks your server to transcode, so leave
+transcoding allowed for the account if some of your files use formats an older Fire TV can’t play.</p>
+
+<p>If dialogue is too quiet on a stereo TV, whoever runs the server can try Jellyfin’s <strong>Stereo downmix algorithm</strong> and
+<strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>. See
+<a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>. These settings only
+change audio the server itself downmixes to stereo, such as a surround track it converts to two channels. They do not
+change audio that is played directly or decoded on the TV. For the app’s own levelling, see
+<a href="/guide/volume-levelling.html">Volume levelling</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>
