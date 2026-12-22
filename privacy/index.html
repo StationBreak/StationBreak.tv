@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Privacy | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Privacy" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/privacy/" />
+<meta property="og:url" content="https://stationbreak.tv/privacy/" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Privacy" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Privacy","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/privacy/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="privacy">Privacy</h1>
+
+<p>StationBreak is a trade name of Test Pattern Labs LLC. The app talks to the media server you connect it
+to, Jellyfin or Emby. The Amazon Appstore version also talks to Amazon’s store, to check whether you have the optional Pro purchase and
+to buy or restore it. It has no analytics, no advertising and no account with us. The other exception is crash reports, which are off
+until you turn them on (see <a href="#crash-reports-optional">Crash reports</a>). Nobody but you and whoever runs your media
+server sees what you watch.</p>
+
+<h2 id="what-the-app-sends-to-your-media-server">What the app sends to your media server</h2>
+
+<ul>
+  <li>Your sign-in: a username and password, or (Jellyfin only) a Quick Connect request. The password is sent only to sign in, and only
+after any warning about an unencrypted connection.</li>
+  <li>Requests to read your libraries and channel logos, and to play media.</li>
+  <li>What this TV is playing, as other apps for your server do, so the server’s dashboard shows it and watched status can
+update.</li>
+</ul>
+
+<h2 id="what-the-app-keeps-on-the-tv">What the app keeps on the TV</h2>
+
+<ul>
+  <li>The server’s address, and the fingerprint of its certificate if you chose to trust a self-signed one.</li>
+  <li>The sign-in token the server issued, encrypted with a key held by the TV’s secure key store. Never your password.</li>
+  <li>A copy of your library’s titles and metadata, the channel lineup, your channel changes and your settings.</li>
+  <li>A cache of channel logos from your server.</li>
+  <li>Your choice about crash reports (off unless you changed it), and, if you turned them on, any crash report that is
+still waiting to be sent.</li>
+  <li>Your channel lineup: the names, numbers and rules of the channels, kept for each account you sign in with. It
+holds no password, token or media titles. Signing out keeps it, so signing in again brings your channels back.</li>
+</ul>
+
+<p>None of it is backed up to the cloud. Uninstalling the app removes all of it, and so does clearing the app’s data
+(on Fire TV: <strong>Settings → Applications → Manage Installed Applications</strong>, then the app, then <strong>Clear data</strong>). That
+includes the lineup and any copy of a file that was only partly written when the TV lost power. Revoking the TV’s device in your
+server’s dashboard ends its sign-in.</p>
+
+<h2 id="crash-reports-optional">Crash reports (optional)</h2>
+
+<p>Crash reports are <strong>off by default</strong>. Nothing about them runs, and nothing is collected or stored, until you turn on
+<strong>Settings → Send crash reports</strong> in the guide. If that row is not in your Settings, your copy of the app has nowhere to
+send a report and cannot send one.</p>
+
+<p>With it on, when the app crashes it sends one report to a server run by Test Pattern Labs LLC (the developer), over an
+encrypted (HTTPS) connection, and to nowhere else. If the TV is offline, or the crash was on the screen thread, the
+report waits on the TV and is sent the next time you open the app. A report holds:</p>
+
+<ul>
+  <li>the technical record of the crash (a stack trace: the chain of code that failed, and the error’s message);</li>
+  <li>the app’s version, Android’s version, the TV’s brand, model and product name, and how much memory it had;</li>
+  <li>the time of the crash and a random number that names the report. It is not tied to you, your TV or your account.</li>
+</ul>
+
+<p>It holds no log, no settings, no device or advertising id, and no copy of your library. Before it leaves the TV the app
+takes out web addresses, server names and IP addresses, sign-in tokens, keys and passwords, e-mail addresses, and the
+32-character ids a Jellyfin server uses. That cleaning is automatic and cannot promise to catch everything: an error
+message could still include something else, such as the name of a channel, a title or a file path. Like any server, the one that
+receives the report sees the network address it came from.</p>
+
+<p>The server keeps each report for 90 days and then deletes it automatically.</p>
+
+<p>Turning the row off stops collecting at once and deletes any report still waiting on the TV. A report that has already
+been sent is not on your TV, so the app cannot take it back; email <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+about it.</p>
+
+<h2 id="permissions">Permissions</h2>
+
+<p>The app asks Android for network access (to reach your server and to know when the network is up), to keep the
+TV awake while a background library sync finishes, and to restart its background library sync after the TV restarts. Nothing else:
+no microphone, location, contacts or storage.</p>
+
+<h2 id="contact">Contact</h2>
+
+<p>Questions or concerns: email <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>, or open an issue on
+<a href="https://github.com/StationBreak/stationbreaktv/issues">GitHub</a>. To report a security problem privately, follow the
+<a href="https://github.com/StationBreak/stationbreaktv/blob/main/SECURITY.md">security policy</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>

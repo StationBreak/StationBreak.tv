@@ -1,0 +1,343 @@
+{
+  "demoClock": "7:12 PM",
+  "window": {
+    "start": "6:30 PM",
+    "end": "9:00 PM"
+  },
+  "startChannel": 220,
+  "titles": {
+    "Big Buck Bunny": {
+      "source": "Blender open movie, CC BY 3.0"
+    },
+    "Sintel": {
+      "source": "Blender open movie, CC BY 3.0"
+    },
+    "Tears of Steel": {
+      "source": "Blender open movie, CC BY 3.0"
+    },
+    "Elephants Dream": {
+      "source": "Blender open movie, CC BY 2.5"
+    },
+    "The Lodger": {
+      "year": 1927
+    },
+    "Safety Last!": {
+      "year": 1923
+    },
+    "Sherlock Jr.": {
+      "year": 1924
+    },
+    "The General": {
+      "year": 1926
+    },
+    "Nosferatu": {
+      "year": 1922
+    },
+    "The Cabinet of Dr. Caligari": {
+      "year": 1920
+    },
+    "Broken Blossoms or The Yellow Man and the Girl": {
+      "year": 1919
+    },
+    "The Adventures of Prince Achmed": {
+      "year": 1926
+    }
+  },
+  "channels": [
+    {
+      "number": 6,
+      "name": "Saturday Morning",
+      "key": "saturday-morning",
+      "mark": "sl_006_saturday-morning_64dp.png",
+      "band": "tots",
+      "bandFlag": "TOTS · 1-33",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:00 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "7:00 PM",
+          "end": "7:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "8:00 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "8:30 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "9:00 PM",
+          "title": "Elephants Dream"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Flipbook",
+      "key": "flipbook",
+      "mark": "sl_018_flipbook_64dp.png",
+      "band": "tots",
+      "bandFlag": "TOTS · 1-33",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "8:00 PM",
+          "title": "The Adventures of Prince Achmed"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "8:30 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "9:00 PM",
+          "title": "Big Buck Bunny"
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Tots' Odds & Ends",
+      "key": "kids-odds-and-ends",
+      "mark": "sl_033_kids-odds-and-ends_64dp.png",
+      "band": "tots",
+      "bandFlag": "TOTS · 1-33",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:00 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "7:00 PM",
+          "end": "7:15 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "7:15 PM",
+          "end": "7:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "7:45 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "7:45 PM",
+          "end": "8:00 PM",
+          "title": "Tears of Steel"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "8:15 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "8:15 PM",
+          "end": "8:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "8:45 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "8:45 PM",
+          "end": "9:00 PM",
+          "title": "Sintel"
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "name": "Big Screen Toons",
+      "key": "big-screen-toons",
+      "mark": "sl_051_big-screen-toons_64dp.png",
+      "band": "kids",
+      "bandFlag": "KIDS · 34-66",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:30 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "8:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "9:00 PM",
+          "title": "Big Buck Bunny"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "name": "Kids' Odds & Ends",
+      "key": "family-odds-and-ends",
+      "mark": "sl_066_family-odds-and-ends_64dp.png",
+      "band": "kids",
+      "bandFlag": "KIDS · 34-66",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:00 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "7:00 PM",
+          "end": "7:30 PM",
+          "title": "Big Buck Bunny"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "8:00 PM",
+          "title": "Sintel"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "8:30 PM",
+          "title": "Tears of Steel"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "9:00 PM",
+          "title": "Elephants Dream"
+        }
+      ]
+    },
+    {
+      "number": 79,
+      "name": "Popcorn Epic",
+      "key": "popcorn-epic",
+      "mark": "sl_079_popcorn-epic_64dp.png",
+      "band": "teens",
+      "bandFlag": "TEENS · 67-99",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "8:00 PM",
+          "title": "The General"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "9:00 PM",
+          "title": "The Adventures of Prince Achmed"
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "name": "Nervous Laughter",
+      "key": "nervous-laughter",
+      "mark": "sl_082_nervous-laughter_64dp.png",
+      "band": "teens",
+      "bandFlag": "TEENS · 67-99",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "8:00 PM",
+          "title": "Nosferatu"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "9:00 PM",
+          "title": "The Cabinet of Dr. Caligari"
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "name": "Vertical Hold",
+      "key": "rabbit-ears",
+      "mark": "sl_110_rabbit-ears_64dp.png",
+      "band": "adults",
+      "bandFlag": "ADULTS · 100+",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:45 PM",
+          "title": "Safety Last!"
+        },
+        {
+          "start": "7:45 PM",
+          "end": "9:00 PM",
+          "title": "Sherlock Jr."
+        }
+      ]
+    },
+    {
+      "number": 199,
+      "name": "Odds & Ends",
+      "key": "odds-and-ends",
+      "mark": "sl_199_odds-and-ends_64dp.png",
+      "band": "adults",
+      "bandFlag": "ADULTS · 100+",
+      "slots": [
+        {
+          "start": "6:30 PM",
+          "end": "7:00 PM",
+          "title": "Tears of Steel"
+        },
+        {
+          "start": "7:00 PM",
+          "end": "7:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "8:00 PM",
+          "title": "Tears of Steel"
+        },
+        {
+          "start": "8:00 PM",
+          "end": "8:30 PM",
+          "title": "Elephants Dream"
+        },
+        {
+          "start": "8:30 PM",
+          "end": "9:00 PM",
+          "title": "Tears of Steel"
+        }
+      ]
+    },
+    {
+      "number": 220,
+      "name": "Golden Age Matinee",
+      "key": "silver-screen",
+      "mark": "sl_220_silver-screen_64dp.png",
+      "band": "adults",
+      "bandFlag": "ADULTS · 100+",
+      "slots": [
+        {
+          "start": "6:00 PM",
+          "end": "7:30 PM",
+          "title": "The Lodger"
+        },
+        {
+          "start": "7:30 PM",
+          "end": "7:45 PM",
+          "offAir": true
+        },
+        {
+          "start": "7:45 PM",
+          "end": "9:00 PM",
+          "title": "Broken Blossoms or The Yellow Man and the Girl"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Back and Select audit | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Back and Select audit" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/remote-keys/back-select-audit.html" />
+<meta property="og:url" content="https://stationbreak.tv/remote-keys/back-select-audit.html" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Back and Select audit" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Back and Select audit","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/remote-keys/back-select-audit.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="back-and-select-audit">Back and Select audit</h1>
+
+<p>Read-only map of what Back and Select do in the Fire TV / Android TV app, from <code class="language-plaintext highlighter-rouge">src/main</code> only. Select here is <code class="language-plaintext highlighter-rouge">Key.DirectionCenter</code>, <code class="language-plaintext highlighter-rouge">Key.Enter</code>, and <code class="language-plaintext highlighter-rouge">Key.NumPadEnter</code> (the Compose names for DPAD_CENTER, ENTER, and NUMPAD_ENTER), plus <code class="language-plaintext highlighter-rouge">onClick</code> on a focused TV control.</p>
+
+<p>There is one activity, <code class="language-plaintext highlighter-rouge">MainActivity</code>. It does not override <code class="language-plaintext highlighter-rouge">onBackPressed</code>. There is no <code class="language-plaintext highlighter-rouge">OnBackPressedCallback</code> subclass. No <code class="language-plaintext highlighter-rouge">src/main</code> file calls <code class="language-plaintext highlighter-rouge">onLongClick</code>, <code class="language-plaintext highlighter-rouge">combinedClickable</code>, or a long-press detector. A held Select or Back is not a second gesture: live TV re-sends only a held flip or seek (<code class="language-plaintext highlighter-rouge">feature/live/src/main/kotlin/tv/stationbreak/feature/live/ui/LiveKeys.kt:217-226</code>).</p>
+
+<p>Shared policy, used by the guide, channels, the builder, and settings (<code class="language-plaintext highlighter-rouge">core/ui/src/main/kotlin/tv/stationbreak/core/ui/RemoteKey.kt:14-47</code>):</p>
+
+<ul>
+  <li>Select is <code class="language-plaintext highlighter-rouge">DirectionCenter</code>, <code class="language-plaintext highlighter-rouge">Enter</code>, and <code class="language-plaintext highlighter-rouge">NumPadEnter</code>, and it acts on the first key-down.</li>
+  <li>Back acts on key-up.</li>
+  <li>A direction outside the screen’s pad set is consumed and does nothing.</li>
+</ul>
+
+<p>Live TV does not use that function. See Findings.</p>
+
+<p>The graph comment says Back goes up one level and, from the only stack entry, leaves the app (<code class="language-plaintext highlighter-rouge">app/src/main/kotlin/tv/stationbreak/app/nav/AppNavHost.kt:48-50</code>). Routes reached with <code class="language-plaintext highlighter-rouge">replaceAll</code> have nothing under them (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:360-362</code>). There is no “exit the app?” confirm. The channel builder does confirm leaving unsaved work.</p>
+
+<p>The ready notice drawn over live TV takes no focus and no key (<code class="language-plaintext highlighter-rouge">app/src/main/kotlin/tv/stationbreak/app/nav/ReadyNoticeHost.kt:16-29</code>). There is no direct channel-number entry on live TV. Up and Down flip (<code class="language-plaintext highlighter-rouge">feature/live/src/main/kotlin/tv/stationbreak/feature/live/ui/OverlayKeys.kt:51-53</code>). Digits exist only on the Kids PIN pad and the channel-number picker.</p>
+
+<h2 id="state-table">State table</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>State</th>
+      <th>Back</th>
+      <th>Select</th>
+      <th>Condition</th>
+      <th>file:line</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stan opening</td>
+      <td>Consumed. Ignored until launch routing has a destination, then skips (#1084)</td>
+      <td>Consumed. Skips the opening once launch routing has a destination; before that the skip is ignored</td>
+      <td>Same for any key except volume, which is passed through. Back uses the cover’s <code class="language-plaintext highlighter-rouge">onBack</code>, not a <code class="language-plaintext highlighter-rouge">BackHandler</code></td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:96-101</code>, <code class="language-plaintext highlighter-rouge">GraphCover.kt:151-162</code>, <code class="language-plaintext highlighter-rouge">StanOpeningTiming.kt:48-70</code></td>
+    </tr>
+    <tr>
+      <td>Cheer still over live TV</td>
+      <td>Lifts the still. The key does not reach live TV</td>
+      <td>Same as Back: any fresh key lifts the still</td>
+      <td>Cover is up only for the hand-over from the first-sync cheer</td>
+      <td><code class="language-plaintext highlighter-rouge">GraphCover.kt:54-62</code>, <code class="language-plaintext highlighter-rouge">GraphCover.kt:151-162</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:69-72</code></td>
+    </tr>
+    <tr>
+      <td>Launch, routing</td>
+      <td>If the opening is still up, see that row. With the opening gone, this route is the only entry, so Back leaves the app</td>
+      <td>No control while it is only progress</td>
+      <td>Unavailable phase has buttons</td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:48-50</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:197-214</code>, <code class="language-plaintext highlighter-rouge">LaunchScreen.kt:200</code></td>
+    </tr>
+    <tr>
+      <td>Launch, unavailable</td>
+      <td>Leaves the app (only stack entry)</td>
+      <td>Retry runs routing again. Change server replaces the stack with the server screen</td>
+      <td>Focused button</td>
+      <td><code class="language-plaintext highlighter-rouge">LaunchScreen.kt:273-278</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:213</code></td>
+    </tr>
+    <tr>
+      <td>Welcome</td>
+      <td>Leaves the app. Welcome replaced launch, so nothing is under it</td>
+      <td>Get started pushes the server screen, single top</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:202-223</code>, <code class="language-plaintext highlighter-rouge">WelcomeScreen.kt:53</code></td>
+    </tr>
+    <tr>
+      <td>Server address</td>
+      <td>Pops to Welcome when Welcome is under it. Leaves the app when this screen is the only entry (confirm stored address, change server, after sign-out)</td>
+      <td>Address field: starts editing and opens the keyboard. Test runs the connection test. IME Go also tests</td>
+      <td>Blank address on Test moves focus back to the field and still calls test</td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:225-231</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:358</code>, <code class="language-plaintext highlighter-rouge">ServerScreen.kt:134-147</code>, <code class="language-plaintext highlighter-rouge">TvTextField.kt:83-86</code>, <code class="language-plaintext highlighter-rouge">TvTextField.kt:120</code></td>
+    </tr>
+    <tr>
+      <td>Server, testing</td>
+      <td>Same stack Back as the address screen. It is not Cancel</td>
+      <td>Cancel stops the test</td>
+      <td>Test button is disabled</td>
+      <td><code class="language-plaintext highlighter-rouge">ServerScreen.kt:149-155</code></td>
+    </tr>
+    <tr>
+      <td>Server, connected</td>
+      <td>Same stack Back</td>
+      <td>Continue opens sign-in, single top</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">ServerScreen.kt:157-160</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:227-229</code></td>
+    </tr>
+    <tr>
+      <td>Server, failed</td>
+      <td>Same stack Back</td>
+      <td>Retry tests again. Edit address focuses the field</td>
+      <td>Which label is which depends on the error copy</td>
+      <td><code class="language-plaintext highlighter-rouge">ServerScreen.kt:162-171</code>, <code class="language-plaintext highlighter-rouge">ServerPanels.kt:229</code></td>
+    </tr>
+    <tr>
+      <td>Cleartext dialog</td>
+      <td>Cancel</td>
+      <td>Cancel, or Continue on the other button</td>
+      <td>Dialog <code class="language-plaintext highlighter-rouge">onDismissRequest</code> is Cancel. Cancel has initial focus</td>
+      <td><code class="language-plaintext highlighter-rouge">CleartextDialog.kt:74</code>, <code class="language-plaintext highlighter-rouge">CleartextDialog.kt:97-105</code></td>
+    </tr>
+    <tr>
+      <td>Trust dialog</td>
+      <td>Don’t trust</td>
+      <td>Don’t trust, or Trust on the other button</td>
+      <td>Dialog <code class="language-plaintext highlighter-rouge">onDismissRequest</code> is Don’t trust. Don’t trust has initial focus</td>
+      <td><code class="language-plaintext highlighter-rouge">TrustScreen.kt:55-71</code>, <code class="language-plaintext highlighter-rouge">TrustScreen.kt:99-114</code></td>
+    </tr>
+    <tr>
+      <td>Text field editing (server, sign-in)</td>
+      <td>No Back handler in the field. Editing ends when the inner field loses focus</td>
+      <td>The resting field’s <code class="language-plaintext highlighter-rouge">onClick</code> starts editing. IME Next moves to the password. IME Go tests. IME Done signs in</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">TvTextField.kt:154-158</code>, <code class="language-plaintext highlighter-rouge">TvTextField.kt:213-218</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:203</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:258</code></td>
+    </tr>
+    <tr>
+      <td>Sign-in form</td>
+      <td>Pops to the server screen when it is underneath. When sign-in is the only entry, replaces the stack with the server screen</td>
+      <td>Sign in submits. Quick Connect starts Quick Connect. Show password toggles the mask</td>
+      <td>The route <code class="language-plaintext highlighter-rouge">BackHandler</code> is enabled only when there is no previous entry</td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:233-242</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:214-228</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:279</code></td>
+    </tr>
+    <tr>
+      <td>Quick Connect</td>
+      <td>Cancels Quick Connect and stays on the form</td>
+      <td>Cancel does the same</td>
+      <td>Screen <code class="language-plaintext highlighter-rouge">BackHandler</code> is enabled only in this phase, and it is registered inside the destination, after the route handler</td>
+      <td><code class="language-plaintext highlighter-rouge">SignInScreen.kt:56-57</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:138</code>, <code class="language-plaintext highlighter-rouge">SignInScreen.kt:157</code></td>
+    </tr>
+    <tr>
+      <td>Library picker (onboarding)</td>
+      <td>Opens “Signed in as”, unless the choice is being saved, in which case Back is ignored</td>
+      <td>A library row toggles. “Use my collections” toggles. Done saves and replaces the stack with first sync. Retry reloads after a failed or empty list</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">LibrariesScreen.kt:115</code>, <code class="language-plaintext highlighter-rouge">LibrariesViewModel.kt:249-255</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:250-257</code></td>
+    </tr>
+    <tr>
+      <td>Signed in as</td>
+      <td><code class="language-plaintext highlighter-rouge">activity.finish()</code>. Does not pop to the library picker underneath</td>
+      <td>Continue pops back to the picker, unless a switch is already running. Switch user replaces the stack with sign-in</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:262-269</code>, <code class="language-plaintext highlighter-rouge">SignedInScreen.kt:101-107</code></td>
+    </tr>
+    <tr>
+      <td>First sync, progress or building</td>
+      <td>Leaves the app. Nothing is under this route, and the sync is not cancelled</td>
+      <td>No control. The comment says Select and the arrows do nothing</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">AppNavHost.kt:255-256</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:273-284</code>, <code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:112-113</code></td>
+    </tr>
+    <tr>
+      <td>First sync, failed</td>
+      <td>Leaves the app</td>
+      <td>Retry</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:151</code>, <code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:379</code></td>
+    </tr>
+    <tr>
+      <td>First sync, cheer</td>
+      <td>On key-up, skips to live TV under the cheer still. Does not leave the app. Volume is not consumed</td>
+      <td>Same: any non-volume key-up skips</td>
+      <td>Down is consumed and does not skip</td>
+      <td><code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:116-117</code>, <code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:132</code>, <code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:159-169</code></td>
+    </tr>
+    <tr>
+      <td>Live picture, playing, no overlay</td>
+      <td>Opens the guide. Acts on key-down. The key-up is consumed so it cannot leave the app</td>
+      <td><code class="language-plaintext highlighter-rouge">DirectionCenter</code> or <code class="language-plaintext highlighter-rouge">Enter</code> shows the actions banner. <code class="language-plaintext highlighter-rouge">NumPadEnter</code> is not mapped</td>
+      <td>Also from a tune banner. Up/Down and channel keys flip. Info shows the banner first if none is up</td>
+      <td><code class="language-plaintext highlighter-rouge">LiveKeys.kt:67-79</code>, <code class="language-plaintext highlighter-rouge">LiveKeys.kt:196-207</code>, <code class="language-plaintext highlighter-rouge">OverlayKeys.kt:47-65</code>, <code class="language-plaintext highlighter-rouge">Overlays.kt:60-70</code></td>
+    </tr>
+    <tr>
+      <td>Live, paused, no overlay</td>
+      <td>Opens the guide</td>
+      <td><code class="language-plaintext highlighter-rouge">DirectionCenter</code> or <code class="language-plaintext highlighter-rouge">Enter</code> plays. <code class="language-plaintext highlighter-rouge">NumPadEnter</code> is not mapped. Left/Right seek</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">OverlayKeys.kt:46-49</code>, <code class="language-plaintext highlighter-rouge">OverlayKeys.kt:60</code>, <code class="language-plaintext highlighter-rouge">TransportKeys.kt:27-30</code></td>
+    </tr>
+    <tr>
+      <td>Actions banner</td>
+      <td>Dismisses the banner, on key-down</td>
+      <td>Not consumed by the live key map, so the focused button’s <code class="language-plaintext highlighter-rouge">onClick</code> runs: Info opens program info, Last tunes the previous channel, Live (only while behind) goes live, a chip opens its picker</td>
+      <td>Left/Right move between buttons and refresh the banner timer. A held Select is not a second command</td>
+      <td><code class="language-plaintext highlighter-rouge">OverlayKeys.kt:47-63</code>, <code class="language-plaintext highlighter-rouge">LiveKeys.kt:251-254</code>, <code class="language-plaintext highlighter-rouge">LiveScreen.kt:226-233</code>, <code class="language-plaintext highlighter-rouge">BannerActions.kt:174-194</code>, <code class="language-plaintext highlighter-rouge">Overlays.kt:145-156</code></td>
+    </tr>
+    <tr>
+      <td>Program info</td>
+      <td>Closes the info and brings the actions banner back</td>
+      <td>Not mapped, and not consumed. No button is on this overlay</td>
+      <td>Up/Down scroll the overview when it overflows; otherwise they flip</td>
+      <td><code class="language-plaintext highlighter-rouge">Overlays.kt:145-156</code>, <code class="language-plaintext highlighter-rouge">OverlayKeys.kt:47-49</code>, <code class="language-plaintext highlighter-rouge">OverlayKeys.kt:74-83</code></td>
+    </tr>
+    <tr>
+      <td>Track picker</td>
+      <td>Closes the picker back to its chip</td>
+      <td>Not consumed by the live key map. The focused row’s <code class="language-plaintext highlighter-rouge">onClick</code> chooses that track and closes the picker</td>
+      <td>Up/Down stay inside the picker and do not flip</td>
+      <td><code class="language-plaintext highlighter-rouge">OverlayKeys.kt:30-38</code>, <code class="language-plaintext highlighter-rouge">TrackPicker.kt:80-83</code>, <code class="language-plaintext highlighter-rouge">TrackPicker.kt:163-164</code>, <code class="language-plaintext highlighter-rouge">Overlays.kt:138-148</code></td>
+    </tr>
+    <tr>
+      <td>Guide, first-visit note</td>
+      <td>The note clears on the key-down, then Back does whatever the guide underneath does</td>
+      <td>Same: the note clears, then Select runs</td>
+      <td>A key-down with repeat count 0. Repeats do not clear it</td>
+      <td><code class="language-plaintext highlighter-rouge">GuideDestination.kt:427-429</code>, <code class="language-plaintext highlighter-rouge">GuideFirstVisit.kt:54-58</code></td>
+    </tr>
+    <tr>
+      <td>Guide, loading or closed, menu shut, libraries exist</td>
+      <td><code class="language-plaintext highlighter-rouge">back()</code> returns false, then the guide dispatches <code class="language-plaintext highlighter-rouge">onBackPressed()</code>. The guide is inside live TV, which is the only stack entry, so this leaves the app</td>
+      <td>No cell to select until the grid is ready</td>
+      <td><code class="language-plaintext highlighter-rouge">showsMenu</code> is false unless the state is Ready or Empty</td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:645-680</code>, <code class="language-plaintext highlighter-rouge">GuideState.kt:16-24</code>, <code class="language-plaintext highlighter-rouge">GuideDestination.kt:397-404</code></td>
+    </tr>
+    <tr>
+      <td>Guide, empty, or no libraries and no menu</td>
+      <td>Opens the menu (Settings when there are no libraries, otherwise Channels, marked as opened by Back)</td>
+      <td>No cell. With no libraries, a direction also opens that Settings menu</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:672-676</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:470-472</code></td>
+    </tr>
+    <tr>
+      <td>Guide grid, cell that is not the one on now</td>
+      <td>Jumps to the playing channel’s cell on now, grid back at now</td>
+      <td>A program cell, or a non-program cell that covers now, tunes that channel and closes the guide. A slate that is not on now does nothing</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:641-648</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:688-690</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:601-609</code>, <code class="language-plaintext highlighter-rouge">GuideDestination.kt:278-279</code></td>
+    </tr>
+    <tr>
+      <td>Guide grid, playing cell</td>
+      <td>Opens the menu on Channels, marked as opened by Back</td>
+      <td>Same tune rule as the other cells</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:693-695</code></td>
+    </tr>
+    <tr>
+      <td>Guide, channel column</td>
+      <td>Returns to that row’s cell</td>
+      <td>Opens that channel’s properties sheet, unless Kids Mode is on</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:683-686</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:592-594</code></td>
+    </tr>
+    <tr>
+      <td>Guide menu opened with the Menu key</td>
+      <td>Closes the menu. Focus returns to where it was</td>
+      <td>About opens properties. Channels opens channel management. Settings opens the sheet. Exit dispatches <code class="language-plaintext highlighter-rouge">onBackPressed()</code> and leaves live TV. About and Channels do nothing while Kids Mode is on</td>
+      <td>Menu key toggles the sheet. With no libraries the Menu key does not close it</td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:665-669</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:612-638</code>, <code class="language-plaintext highlighter-rouge">GuideViewModel.kt:706-718</code>, <code class="language-plaintext highlighter-rouge">GuideState.kt:72-91</code></td>
+    </tr>
+    <tr>
+      <td>Guide menu opened by Back, or any menu when there are no libraries</td>
+      <td>Dispatches <code class="language-plaintext highlighter-rouge">onBackPressed()</code> and leaves live TV. If that Back does not leave, the menu’s previous opener is restored</td>
+      <td>Same entry actions as the other menu</td>
+      <td>Second Back from the playing cell, or first Back once this menu is up</td>
+      <td><code class="language-plaintext highlighter-rouge">GuideViewModel.kt:657-663</code>, <code class="language-plaintext highlighter-rouge">GuideDestination.kt:397-404</code></td>
+    </tr>
+    <tr>
+      <td>Settings sheet</td>
+      <td>Closes the sheet</td>
+      <td>Choice row: cycles the value. Kids Mode / Change PIN: opens the PIN pad (Kids Mode off with a PIN set turns it on immediately). Hours: opens hours. Libraries: opens the libraries screen. Update library: starts a sync. Pro: opens Pro or Support. Sign out: opens the question. A row Kids Mode has locked does nothing</td>
+      <td>Up/Down move between visible rows and stop at the ends. Left/Right step a choice, or the Kids Mode cap</td>
+      <td><code class="language-plaintext highlighter-rouge">GuideSettings.kt:275-288</code>, <code class="language-plaintext highlighter-rouge">GuideSettings.kt:322-365</code></td>
+    </tr>
+    <tr>
+      <td>PIN pad</td>
+      <td>Closes the pad, including while an answer is in flight or the lockout is running</td>
+      <td>Types the focused key: a digit, Delete, or Forgot. Forgot opens PIN reset. The fourth digit of a step submits or advances</td>
+      <td>A hardware 0–9 or numpad 0–9 types on key-down, once. Delete and Backspace remove a digit. Digits are ignored while busy or locked out</td>
+      <td><code class="language-plaintext highlighter-rouge">KidsPin.kt:187-224</code>, <code class="language-plaintext highlighter-rouge">KidsPin.kt:164-185</code>, <code class="language-plaintext highlighter-rouge">KidsPin.kt:249-255</code></td>
+    </tr>
+    <tr>
+      <td>PIN reset</td>
+      <td>Closes the reset and stops the request</td>
+      <td>While the code is showing, nothing. When it finished successfully, closes. When it failed, starts again</td>
+      <td>Other remote keys are consumed and do nothing</td>
+      <td><code class="language-plaintext highlighter-rouge">PinReset.kt:26-55</code></td>
+    </tr>
+    <tr>
+      <td>Hours, no Pro or no PIN</td>
+      <td>Closes the hours screen back to the sheet</td>
+      <td>Consumed and does nothing</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">HoursScreen.kt:24-32</code>, <code class="language-plaintext highlighter-rouge">HoursScreen.kt:104-117</code></td>
+    </tr>
+    <tr>
+      <td>Hours list</td>
+      <td>Closes back to the sheet</td>
+      <td>Opens the focused period, or Add</td>
+      <td>Up/Down move. Disabled while a save is in flight; Back still works</td>
+      <td><code class="language-plaintext highlighter-rouge">HoursScreen.kt:97-102</code>, <code class="language-plaintext highlighter-rouge">HoursScreen.kt:134-146</code></td>
+    </tr>
+    <tr>
+      <td>Hours editor</td>
+      <td>Returns to the list and clears a save that was in flight</td>
+      <td>A stepper steps. Save or Delete sends the schedule. A saved edit returns to the list; a rejected one stays</td>
+      <td><code class="language-plaintext highlighter-rouge">hoursKey</code> handles Back before the editor’s own key function</td>
+      <td><code class="language-plaintext highlighter-rouge">HoursScreen.kt:114-116</code>, <code class="language-plaintext highlighter-rouge">HoursScreen.kt:123-131</code>, <code class="language-plaintext highlighter-rouge">HoursScreen.kt:155-189</code>, <code class="language-plaintext highlighter-rouge">HoursScreen.kt:204-216</code></td>
+    </tr>
+    <tr>
+      <td>Settings, Libraries</td>
+      <td>Closes the libraries screen. The settings sheet stays open on Libraries</td>
+      <td>Toggles the focused library, when the list is showing. The last chosen library cannot be unticked</td>
+      <td>Up/Down move. A following Back after the screen has finished is ignored</td>
+      <td><code class="language-plaintext highlighter-rouge">LibrariesDestination.kt:67-93</code>, <code class="language-plaintext highlighter-rouge">LibrariesSettingsViewModel.kt:248-265</code>, <code class="language-plaintext highlighter-rouge">GuideDestination.kt:494-501</code>, <code class="language-plaintext highlighter-rouge">GuideSettings.kt:180</code></td>
+    </tr>
+    <tr>
+      <td>Sign out? asking</td>
+      <td>Stays signed in and closes the question</td>
+      <td>Stay does the same. Sign out runs sign-out</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">SignOutDestination.kt:65-67</code>, <code class="language-plaintext highlighter-rouge">SignOutDestination.kt:115-140</code>, <code class="language-plaintext highlighter-rouge">SignOutViewModel.kt:112-138</code></td>
+    </tr>
+    <tr>
+      <td>Sign out, in flight</td>
+      <td>Consumed and does nothing</td>
+      <td>Consumed and does nothing</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">SignOutViewModel.kt:119-120</code>, <code class="language-plaintext highlighter-rouge">SignOutViewModel.kt:136-138</code></td>
+    </tr>
+    <tr>
+      <td>Sign out, server was not told</td>
+      <td>Goes on to the server screen (only entry, so the next Back leaves the app)</td>
+      <td>Same</td>
+      <td><code class="language-plaintext highlighter-rouge">back()</code> / <code class="language-plaintext highlighter-rouge">select()</code> call <code class="language-plaintext highlighter-rouge">goOn()</code> and do not take the “stay” path</td>
+      <td><code class="language-plaintext highlighter-rouge">SignOutViewModel.kt:140-143</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:347-358</code></td>
+    </tr>
+    <tr>
+      <td>Pro or Support, from Settings</td>
+      <td>Closes back to the sheet</td>
+      <td>Buy or Restore, once, when the screen is actionable. Nothing while a call runs, Pro is owned, or Family Mode is on</td>
+      <td>Support page has no purchase</td>
+      <td><code class="language-plaintext highlighter-rouge">ProDestination.kt:54-55</code>, <code class="language-plaintext highlighter-rouge">ProDestination.kt:91-118</code>, <code class="language-plaintext highlighter-rouge">ProViewModel.kt:146-156</code>, <code class="language-plaintext highlighter-rouge">GuideSettings.kt:186</code></td>
+    </tr>
+    <tr>
+      <td>Channel list</td>
+      <td>Closes channel management. The host tunes whatever the changes leave on, or returns to the guide</td>
+      <td>Use my collections toggles. New opens the builder. A row opens its actions. Reset asks to confirm</td>
+      <td>Up/Down move. Left/Right consumed, no effect on the list</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:56-69</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:259-314</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:647-677</code></td>
+    </tr>
+    <tr>
+      <td>Properties sheet, nothing else open</td>
+      <td>Ends the sheet the same way Back ends the list</td>
+      <td>The sheet’s actions. Watch finishes the sheet and tunes that channel. An empty action list still has Cancel</td>
+      <td>Until the sheet is up, only Back does anything. Up/Down at the ends scroll the info column</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:272-277</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:298-305</code>, <code class="language-plaintext highlighter-rouge">ChannelPropertiesDestination.kt:12-21</code>, <code class="language-plaintext highlighter-rouge">ChannelsChoices.kt:164-168</code></td>
+    </tr>
+    <tr>
+      <td>Actions, confirm, swap, or Pro note</td>
+      <td>Dismisses that panel (the sheet or list underneath remains)</td>
+      <td>Confirm runs the confirm. Cancel dismisses. See Pro opens the Pro screen. Change number opens the digit picker. Other choices run that action. Watch tunes and closes the screen</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:298-305</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:335-344</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:463-556</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:764-776</code></td>
+    </tr>
+    <tr>
+      <td>Channel-number digits</td>
+      <td>Dismisses the number panel</td>
+      <td>Sets the number when it is above 0. 000 does nothing</td>
+      <td>Up/Down change the focused digit, wrapping. Left/Right move between digits</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:438-453</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:475-477</code>, <code class="language-plaintext highlighter-rouge">ChannelsChoices.kt:199-218</code></td>
+    </tr>
+    <tr>
+      <td>Message line</td>
+      <td>Dismisses the message</td>
+      <td>No panel, so Select acts on the list row underneath</td>
+      <td><code class="language-plaintext highlighter-rouge">dialogOpen</code> is false for a message alone, so Back’s <code class="language-plaintext highlighter-rouge">message != null</code> branch dismisses it and Select falls through to the list</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:264-268</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:298-314</code>, <code class="language-plaintext highlighter-rouge">ChannelsState.kt:120-121</code></td>
+    </tr>
+    <tr>
+      <td>Pro screen from a channel note</td>
+      <td>Closes the purchase screen back to the note. The note closes if Pro was bought</td>
+      <td>Same Buy / Restore rules</td>
+      <td>The list’s own keys do nothing while this is up, and the purchase screen holds focus</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:163-169</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:263</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt:787-794</code></td>
+    </tr>
+    <tr>
+      <td>Channel builder</td>
+      <td>Confirm: closes the confirm. Narrow list: closes it. An edit page: returns to the sheet. A later step: previous step. First step, dirty: asks to leave. First step, clean: closes the builder. Saving or already closing: nothing</td>
+      <td>A text row opens the keyboard. Otherwise the focused row: tick a source, Next / Done, turn a value, Kids, Save, Save and watch, Delete, and so on. A confirm’s first choice is the one that changes something; the second keeps the draft</td>
+      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">BuilderViewModel.kt:321-329</code>, <code class="language-plaintext highlighter-rouge">BuilderViewModel.kt:467-513</code>, <code class="language-plaintext highlighter-rouge">BuilderKeys.kt:27-43</code></td>
+    </tr>
+    <tr>
+      <td>Builder, typing</td>
+      <td>Key-up puts the keyboard away and stays on the row. It does not run builder Back</td>
+      <td>The field’s own keys</td>
+      <td>Up and Down are also taken, so focus cannot leave the field</td>
+      <td><code class="language-plaintext highlighter-rouge">BuilderSteps.kt:107-116</code>, <code class="language-plaintext highlighter-rouge">BuilderKeys.kt:19-24</code></td>
+    </tr>
+    <tr>
+      <td>Builder, Pro line with See Pro</td>
+      <td>Dismisses the line, the same as OK, and the focus goes back to the field or row it was on before the line appeared. Back does not leave the builder or go back a page. If the channel never opened (an open that needs Pro), Back and OK leave the builder</td>
+      <td>See Pro sends the builder-to-Channels event and the purchase screen shows over the builder, the line staying up under it. OK dismisses the line</td>
+      <td>The line (<code class="language-plaintext highlighter-rouge">builder_pro_needs</code>, or <code class="language-plaintext highlighter-rouge">pro_custom_limit_note</code> inside the builder) is a question with two choices, See Pro and OK, only where the store is available (<code class="language-plaintext highlighter-rouge">StoreEntitlement.available</code>, as the Channels note); the focus moves to See Pro, so one D-pad press from anywhere reaches it. Up and Left go to See Pro, Down and Right to OK, and nothing else moves. With no store the line is text and the focus stays where it was. Family Mode never reaches it, as it cannot open Channels</td>
+      <td><code class="language-plaintext highlighter-rouge">BuilderPro.kt</code>, <code class="language-plaintext highlighter-rouge">BuilderViewModel.kt</code>, <code class="language-plaintext highlighter-rouge">BuilderSteps.kt</code>, <code class="language-plaintext highlighter-rouge">ChannelsDestination.kt</code></td>
+    </tr>
+    <tr>
+      <td>Pro screen from the builder’s Pro line</td>
+      <td>Closes the purchase screen back to the builder, on the Pro line’s See Pro. The line closes, and the focus returns to the field, if Pro was bought</td>
+      <td>Same Buy / Restore rules</td>
+      <td>The builder’s own keys do nothing while this is up, and the purchase screen holds focus. The builder’s key root takes the focus back</td>
+      <td><code class="language-plaintext highlighter-rouge">ChannelsDestination.kt</code>, <code class="language-plaintext highlighter-rouge">ChannelsViewModel.kt</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">SetupScaffold</code> sees every key and returns false, so it only wakes Stan (<code class="language-plaintext highlighter-rouge">feature/onboarding/src/main/kotlin/tv/stationbreak/feature/onboarding/SetupScaffold.kt:137-140</code>).</p>
+
+<h2 id="findings">Findings</h2>
+
+<p>Verified from the handlers above. No dead end: every state that consumes Back either steps inward, dismisses what is open, or leaves the app. The sign-out in-flight row ignores Back until the call returns; that wait is the only Back that neither moves nor leaves, and it is temporary (<code class="language-plaintext highlighter-rouge">SignOutViewModel.kt:136-138</code>).</p>
+
+<ol>
+  <li>
+    <p>Live TV’s Select map omits <code class="language-plaintext highlighter-rouge">NumPadEnter</code>, and its Back runs on key-down. The shared policy does the opposite. <code class="language-plaintext highlighter-rouge">remoteKeyOf</code> maps <code class="language-plaintext highlighter-rouge">DirectionCenter</code>, <code class="language-plaintext highlighter-rouge">Enter</code>, and <code class="language-plaintext highlighter-rouge">NumPadEnter</code> to Select, and <code class="language-plaintext highlighter-rouge">remoteKeyToAct</code> runs Back on key-up (<code class="language-plaintext highlighter-rouge">RemoteKey.kt:20</code>, <code class="language-plaintext highlighter-rouge">RemoteKey.kt:44</code>). The guide’s Select set is those same three keys (<code class="language-plaintext highlighter-rouge">GuideDestination.kt:659</code>). Live’s overlay map handles only <code class="language-plaintext highlighter-rouge">DirectionCenter</code> and <code class="language-plaintext highlighter-rouge">Enter</code> (<code class="language-plaintext highlighter-rouge">OverlayKeys.kt:60</code>). <code class="language-plaintext highlighter-rouge">NumPadEnter</code> therefore does not show the banner and does not play while paused (<code class="language-plaintext highlighter-rouge">LiveKeys.kt:196-207</code>). Live runs the mapped action, including Back, on key-down and only swallows the key-up (<code class="language-plaintext highlighter-rouge">LiveKeys.kt:197-207</code>). Guide, channels, the builder, settings, the PIN pad, hours, and PIN reset all go through <code class="language-plaintext highlighter-rouge">remoteKeyToAct</code>.</p>
+  </li>
+  <li>
+    <p>Back leaves the app from the guide while it is still loading. <code class="language-plaintext highlighter-rouge">GuideViewModel.back()</code> returns false when the state is not Ready and not Empty, the menu is closed, and there are libraries (<code class="language-plaintext highlighter-rouge">GuideViewModel.kt:678-680</code>, <code class="language-plaintext highlighter-rouge">GuideState.kt:20-23</code>). The screen then dispatches <code class="language-plaintext highlighter-rouge">onBackPressed()</code> (<code class="language-plaintext highlighter-rouge">GuideDestination.kt:403-404</code>). On Ready, that same Back jumps to the playing cell or opens the menu (<code class="language-plaintext highlighter-rouge">GuideViewModel.kt:688-695</code>). On Empty, it opens the menu (<code class="language-plaintext highlighter-rouge">GuideViewModel.kt:641-646</code>).</p>
+  </li>
+  <li>
+    <p>Back on “Signed in as” finishes the activity while the library picker is still underneath. The route’s <code class="language-plaintext highlighter-rouge">BackHandler</code> calls <code class="language-plaintext highlighter-rouge">activity?.finish()</code> (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:262-266</code>). Back from the picker navigates forward to this screen instead of popping (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:251-254</code>). Continue is the control that pops (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:268</code>).</p>
+  </li>
+  <li>
+    <p>Back on first sync leaves the app, except during the cheer. The route is installed with <code class="language-plaintext highlighter-rouge">replaceAll</code> and has no <code class="language-plaintext highlighter-rouge">BackHandler</code>; the graph comment says Back exits and the sync keeps running (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:255-256</code>, <code class="language-plaintext highlighter-rouge">AppNavHost.kt:280-284</code>). The cheer consumes Back and, on key-up, continues to live TV (<code class="language-plaintext highlighter-rouge">FirstSyncScreen.kt:159-169</code>).</p>
+  </li>
+  <li>
+    <p>Back on the opening finishes the activity until launch routing has a destination, then skips. Both paths were the same cover (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:100-101</code>). Fixed in #1084: Back is consumed and does nothing until routing has a destination.</p>
+  </li>
+  <li>
+    <p>The same list-screen key handler is copied for Pro and for settings Libraries. <code class="language-plaintext highlighter-rouge">ProActions.pad</code> (<code class="language-plaintext highlighter-rouge">ProDestination.kt:98-118</code>) and <code class="language-plaintext highlighter-rouge">LibrariesActions.pad</code> (<code class="language-plaintext highlighter-rouge">LibrariesDestination.kt:74-93</code>) are the same Up / Down / Select / Back-finishes-once structure. <code class="language-plaintext highlighter-rouge">padToAct</code> is also declared twice: settings limits the pad to Up and Down (<code class="language-plaintext highlighter-rouge">Pad.kt:29-40</code>); channels passes every direction through (<code class="language-plaintext highlighter-rouge">ChannelsDestination.kt:236-244</code>). Sign-in registers two <code class="language-plaintext highlighter-rouge">BackHandler</code>s (<code class="language-plaintext highlighter-rouge">AppNavHost.kt:237-238</code> and <code class="language-plaintext highlighter-rouge">SignInScreen.kt:138</code>). While Quick Connect is showing, Back cancels Quick Connect and stays on the form (<code class="language-plaintext highlighter-rouge">SignInScreen.kt:56-57</code>).</p>
+  </li>
+</ol>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>

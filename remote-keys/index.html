@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Remote keys: Back and Select | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Remote keys: Back and Select" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/remote-keys/" />
+<meta property="og:url" content="https://stationbreak.tv/remote-keys/" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Remote keys: Back and Select" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Remote keys: Back and Select","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/remote-keys/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="remote-keys-back-and-select">Remote keys: Back and Select</h1>
+
+<p>Back goes up one level. From the only screen on the stack, Back leaves the app. Nothing asks “are you sure?” first. The channel builder does ask before it throws away unsaved work.</p>
+
+<p>Select is the remote’s center button, Enter, and the numpad Enter. It presses whatever is focused. Live TV is the exception: center and Enter count, numpad Enter does not, and Back there runs when the key goes down rather than when it comes up.</p>
+
+<p>From the picture, Back opens the guide. It does not leave. Back again, from the programme that is on now, opens the guide menu, and the next Back leaves the app. A menu opened with the Menu key closes and stays in the guide.</p>
+
+<p>A banner, dialog, or sheet takes Back before the screen under it does. There is no long-press. Holding Select does not do a second thing.</p>
+
+<p>The five charts below are the short version, one area each. The <a href="/remote-keys/back-select-flow.png">full chart</a> and the <a href="/remote-keys/back-select-audit.html">state table</a> are at the bottom.</p>
+
+<h2 id="live-tv">Live TV</h2>
+
+<pre><code class="language-mermaid">%%{init: {"theme": "base", "themeVariables": {"fontSize": "22px"}}}%%
+flowchart TD
+  subgraph row1[" "]
+    direction LR
+    pictureBack["Picture"] --&gt;|"Back"| guide["Guide"]
+  end
+  subgraph row2[" "]
+    direction LR
+    pictureSelect["Picture"] --&gt;|"Select"| banner["Banner"]
+  end
+  subgraph row3[" "]
+    direction LR
+    bannerBack["Banner"] --&gt;|"Back"| picture["Picture"]
+  end
+  subgraph row4[" "]
+    direction LR
+    bannerInfo["Banner"] --&gt;|"Select Info"| info["Program info"]
+  end
+  subgraph row5[" "]
+    direction LR
+    infoBack["Program info"] --&gt;|"Back"| bannerAgain["Banner"]
+  end
+  row1 ~~~ row2 ~~~ row3 ~~~ row4 ~~~ row5
+</code></pre>
+
+<p><img src="/remote-keys/live.png" alt="Live TV: Back opens the guide, Select opens the banner" /></p>
+
+<ul>
+  <li>Back from the picture or a pause opens the guide. It does not leave the app.</li>
+  <li>Select on the picture opens the actions banner. While paused, Select plays.</li>
+  <li>Back on the banner closes it. Back on program info returns to the banner. Back on a track picker returns to its chip.</li>
+  <li>Select on the banner presses the focused button: Info, Last, Live, or a chip.</li>
+  <li>Numpad Enter is not Select on this screen.</li>
+</ul>
+
+<h2 id="guide">Guide</h2>
+
+<pre><code class="language-mermaid">%%{init: {"theme": "base", "themeVariables": {"fontSize": "22px"}}}%%
+flowchart TD
+  subgraph row1[" "]
+    direction LR
+    other["Another cell"] --&gt;|"Back"| now["Cell on now"]
+  end
+  subgraph row2[" "]
+    direction LR
+    nowBack["Cell on now"] --&gt;|"Back"| menuBack["Menu from Back"]
+  end
+  subgraph row3[" "]
+    direction LR
+    menuLeave["Menu from Back"] --&gt;|"Back"| leave["Leaves the app"]
+  end
+  subgraph row4[" "]
+    direction LR
+    menuKey["Menu from Menu key"] --&gt;|"Back"| grid["Back to the grid"]
+  end
+  subgraph row5[" "]
+    direction LR
+    nowSelect["Cell on now"] --&gt;|"Select"| live["Live picture"]
+  end
+  row1 ~~~ row2 ~~~ row3 ~~~ row4 ~~~ row5
+</code></pre>
+
+<p><img src="/remote-keys/guide.png" alt="Guide: Back walks to the playing cell, then the menu, then out" /></p>
+
+<ul>
+  <li>Back from another cell jumps to the programme that is on now.</li>
+  <li>Back from that cell opens the menu. Back from a menu that Back opened leaves the app.</li>
+  <li>A menu opened with the Menu key closes on Back and stays in the guide.</li>
+  <li>Select on a programme tunes that channel. Select on Settings, Channels, or Exit opens that screen, or leaves.</li>
+  <li>While the guide is still loading, Back leaves the app.</li>
+</ul>
+
+<h2 id="channels-and-builder">Channels and builder</h2>
+
+<pre><code class="language-mermaid">%%{init: {"theme": "base", "themeVariables": {"fontSize": "22px"}}}%%
+flowchart TD
+  subgraph row1[" "]
+    direction LR
+    listBack["Channel list"] --&gt;|"Back"| guide["Guide"]
+  end
+  subgraph row2[" "]
+    direction LR
+    listSelect["Channel list"] --&gt;|"Select a row"| actions["Actions"]
+  end
+  subgraph row3[" "]
+    direction LR
+    actionsBack["Actions"] --&gt;|"Back"| list["Channel list"]
+  end
+  subgraph row4[" "]
+    direction LR
+    builderBack["Builder, unsaved"] --&gt;|"Back"| confirm["Leave?"]
+  end
+  subgraph row5[" "]
+    direction LR
+    typingBack["Typing"] --&gt;|"Back"| builder["Builder row"]
+  end
+  row1 ~~~ row2 ~~~ row3 ~~~ row4 ~~~ row5
+</code></pre>
+
+<p><img src="/remote-keys/channels.png" alt="Channels: Back closes a panel or the builder before it returns to the guide" /></p>
+
+<ul>
+  <li>Back from the channel list returns to the guide.</li>
+  <li>Select on a row opens its actions. Select on New opens the builder.</li>
+  <li>Back closes a panel, the number picker, or a question before it leaves.</li>
+  <li>A builder with unsaved work asks before it closes. Back while typing only puts the keyboard away.</li>
+  <li>The properties sheet uses this same path. Watch tunes that channel and closes the sheet.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+
+<pre><code class="language-mermaid">%%{init: {"theme": "base", "themeVariables": {"fontSize": "22px"}}}%%
+flowchart TD
+  subgraph row1[" "]
+    direction LR
+    sheetBack["Settings"] --&gt;|"Back"| guide["Guide"]
+  end
+  subgraph row2[" "]
+    direction LR
+    sheetPin["Settings"] --&gt;|"Select"| pin["PIN pad"]
+  end
+  subgraph row3[" "]
+    direction LR
+    pinBack["PIN pad"] --&gt;|"Back"| sheet["Settings"]
+  end
+  subgraph row4[" "]
+    direction LR
+    askBack["Sign out?"] --&gt;|"Back or Stay"| stay["Settings"]
+  end
+  subgraph row5[" "]
+    direction LR
+    askGo["Sign out?"] --&gt;|"Select Sign out"| server["Server screen"]
+  end
+  row1 ~~~ row2 ~~~ row3 ~~~ row4 ~~~ row5
+</code></pre>
+
+<p><img src="/remote-keys/settings.png" alt="Settings: Back closes the sheet, or the screen that was opened from it" /></p>
+
+<ul>
+  <li>Back closes the sheet and returns to the guide.</li>
+  <li>Select on Kids Mode or Change PIN opens the PIN pad. Back there cancels it.</li>
+  <li>Select on Hours, Libraries, or Pro opens that screen. Back returns to the sheet.</li>
+  <li>Sign out asks first. Back, or Stay, keeps the sign-in. Sign out goes to the server screen.</li>
+  <li>While sign-out is running, Back and Select do nothing.</li>
+</ul>
+
+<h2 id="onboarding">Onboarding</h2>
+
+<pre><code class="language-mermaid">%%{init: {"theme": "base", "themeVariables": {"fontSize": "22px"}}}%%
+flowchart TD
+  subgraph row1[" "]
+    direction LR
+    welcomeBack["Welcome"] --&gt;|"Back"| leave["Leaves the app"]
+  end
+  subgraph row2[" "]
+    direction LR
+    welcomeGo["Welcome"] --&gt;|"Select"| server["Server"]
+  end
+  subgraph row3[" "]
+    direction LR
+    qcBack["Quick Connect"] --&gt;|"Back"| signin["Sign in"]
+  end
+  subgraph row4[" "]
+    direction LR
+    signedBack["Signed in as"] --&gt;|"Back"| leaveAgain["Leaves the app"]
+  end
+  subgraph row5[" "]
+    direction LR
+    cheerGo["Cheer"] --&gt;|"Any key"| live["Live TV"]
+  end
+  row1 ~~~ row2 ~~~ row3 ~~~ row4 ~~~ row5
+</code></pre>
+
+<p><img src="/remote-keys/onboarding.png" alt="Onboarding: Back goes to the previous step, or leaves when that step is the only screen" /></p>
+
+<ul>
+  <li>Welcome’s Back leaves the app. Get started opens the server screen.</li>
+  <li>Back from the server returns to Welcome when Welcome is underneath. When the server screen is the only one, Back leaves the app.</li>
+  <li>Back from sign-in returns to the server. During Quick Connect, Back only cancels Quick Connect.</li>
+  <li>Back from the library picker opens Signed in as. Back there leaves the app. Continue returns to the picker.</li>
+  <li>Back during first sync leaves the app. On the cheer, any key continues to live TV.</li>
+</ul>
+
+<h2 id="full-chart">Full chart</h2>
+
+<p>The phone charts drop conditions. The full map is one chart, and the audit is the table with file and line for every state.</p>
+
+<ul>
+  <li><a href="/remote-keys/back-select-flow.png">Full chart, PNG</a></li>
+  <li><a href="/remote-keys/back-select-flow.svg">Full chart, SVG</a></li>
+  <li><a href="/remote-keys/back-select-flow.mmd">Full chart source</a></li>
+  <li><a href="/remote-keys/back-select-audit.html">Audit: table and findings</a></li>
+</ul>
+
+<p><img src="/remote-keys/back-select-flow.png" alt="Full Back and Select chart" /></p>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>

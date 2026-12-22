@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Reverse proxies | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Reverse proxies" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/guide/reverse-proxy.html" />
+<meta property="og:url" content="https://stationbreak.tv/guide/reverse-proxy.html" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Reverse proxies" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Reverse proxies","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/reverse-proxy.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="reverse-proxies">Reverse proxies</h1>
+
+<p>Jellyfin often sits behind a reverse proxy such as Caddy, nginx or Traefik. The app works with one, including at a
+path such as <code class="language-plaintext highlighter-rouge">https://media.example.com/jellyfin</code>. Jellyfin’s own <a href="https://jellyfin.org/docs/general/post-install/networking/">networking
+documentation</a> covers the proxy configuration itself.</p>
+
+<p>What the app expects:</p>
+
+<ul>
+  <li><strong>Type the final address.</strong> The app does not follow redirects. If the proxy redirects (for example from http to
+https, or from <code class="language-plaintext highlighter-rouge">/jellyfin</code> to <code class="language-plaintext highlighter-rouge">/jellyfin/</code>), the app stops and asks you to enter the address you use in a web
+browser. Copy it from the browser’s address bar after the page has loaded, without the part after the path
+(<code class="language-plaintext highlighter-rouge">/web/...</code>).</li>
+  <li><strong>Keep the path.</strong> The app sends every request under the path you typed, so the proxy must pass the whole Jellyfin
+API through at that path, not only the web pages.</li>
+  <li><strong>Changing the address may mean signing in again.</strong> The sign-in is tied to the server and to the address (host,
+port and path) it was made at.</li>
+  <li><strong>Certificates.</strong> A proxy with a certificate from a public authority such as Let’s Encrypt works with no extra
+steps. See <a href="/guide/certificates.html">Certificates and http</a> for the other cases.</li>
+</ul>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>

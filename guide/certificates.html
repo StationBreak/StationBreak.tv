@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C1B19">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Certificates and http | StationBreak</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Certificates and http" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<link rel="canonical" href="https://stationbreak.tv/guide/certificates.html" />
+<meta property="og:url" content="https://stationbreak.tv/guide/certificates.html" />
+<meta property="og:site_name" content="StationBreak" />
+<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
+<meta property="twitter:title" content="Certificates and http" />
+<meta name="twitter:site" content="@" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Certificates and http","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/certificates.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/">
+      <img src="/assets/icon.svg" alt="" width="36" height="36">
+      <span class="wordmark">StationBreak</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/guide/">Guide</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </header>
+  <main id="content" class="doc">
+    <h1 id="certificates-and-http">Certificates and http</h1>
+
+<h2 id="plain-http-at-home">Plain http at home</h2>
+
+<p>On your home network, <code class="language-plaintext highlighter-rouge">http://</code> works without a prompt. That covers private addresses (such as <code class="language-plaintext highlighter-rouge">192.168.x.x</code>,
+<code class="language-plaintext highlighter-rouge">10.x.x.x</code> and <code class="language-plaintext highlighter-rouge">172.16.x.x</code> to <code class="language-plaintext highlighter-rouge">172.31.x.x</code>), names ending in <code class="language-plaintext highlighter-rouge">.local</code> or <code class="language-plaintext highlighter-rouge">.home.arpa</code>, and single names with no dots.</p>
+
+<p>The app asks <strong>Connect without encryption?</strong> before using http:</p>
+
+<ul>
+  <li>to any other address, including a public one and Tailscale’s addresses (<code class="language-plaintext highlighter-rouge">100.64.x.x</code> to <code class="language-plaintext highlighter-rouge">100.127.x.x</code>);</li>
+  <li>whenever you typed no <code class="language-plaintext highlighter-rouge">http://</code> or <code class="language-plaintext highlighter-rouge">https://</code>, https failed, and the app fell back to http, even at home.</li>
+</ul>
+
+<p>No password or sign-in token is sent until you choose <strong>Connect anyway</strong>. The home screen then shows <strong>Not encrypted
+(http)</strong>.</p>
+
+<h2 id="https-with-a-public-certificate">https with a public certificate</h2>
+
+<p>A certificate from a public authority works with no extra steps. That includes Let’s Encrypt on older Fire TV
+models, whose own list of authorities is out of date: the app carries Let’s Encrypt’s current roots itself.</p>
+
+<h2 id="self-signed-certificates">Self-signed certificates</h2>
+
+<p>If the server uses a certificate it signed itself, the app shows <strong>Trust this server’s certificate?</strong> with the
+certificate’s <strong>SPKI SHA-256 fingerprint</strong>: 64 hexadecimal digits in groups of four. <strong>Don’t trust</strong> is selected first,
+and Back means don’t trust. Choose <strong>Trust this certificate</strong> only if the fingerprint matches your server’s.</p>
+
+<p>The fingerprint is of the certificate’s public key, so it won’t match the fingerprint a browser shows. To print it the
+way the TV shows it, from a computer that can reach the server:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">HOST</span><span class="o">=</span>jellyfin.local<span class="p">;</span> <span class="nv">PORT</span><span class="o">=</span>8920
+openssl s_client <span class="nt">-connect</span> <span class="s2">"</span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2">"</span> <span class="nt">-servername</span> <span class="s2">"</span><span class="nv">$HOST</span><span class="s2">"</span> &lt;/dev/null 2&gt;/dev/null <span class="se">\</span>
+  | openssl x509 <span class="nt">-pubkey</span> <span class="nt">-noout</span> | openssl pkey <span class="nt">-pubin</span> <span class="nt">-outform</span> der <span class="se">\</span>
+  | openssl dgst <span class="nt">-sha256</span> <span class="nt">-r</span> | <span class="nb">cut</span> <span class="nt">-d</span><span class="s1">' '</span> <span class="nt">-f1</span> | <span class="nb">tr </span>a-f A-F | <span class="nb">fold</span> <span class="nt">-w4</span> | <span class="nb">paste</span> <span class="nt">-sd</span><span class="s1">' '</span>
+</code></pre></div></div>
+
+<p>Once trusted, the TV accepts that certificate for that server and no other. If the server gets a new certificate
+with a new key, the app says <strong>This server’s certificate has changed</strong> and asks again, and you sign in again. If you
+didn’t change the certificate, don’t trust the new one: someone may be intercepting the connection.</p>
+
+<p>An expired or not-yet-valid self-signed certificate gets the same question. Check the TV’s date and time first.</p>
+
+<h2 id="what-doesnt-work">What doesn’t work</h2>
+
+<ul>
+  <li><strong>Your own certificate authority.</strong> A certificate signed by a private authority (one you made, or a router’s or
+NAS’s) is refused with “This TV doesn’t trust the server’s security certificate”. The app doesn’t use authorities
+installed on the TV, and it only offers to trust a certificate that signed itself. Use a self-signed certificate,
+a public one, or plain http at home instead.</li>
+  <li><strong>A public certificate that fails</strong> (expired, for a different name, or replaced) stops with a message saying which.
+Fix it on the server; there is no option to accept it anyway.</li>
+</ul>
+
+  </main>
+  <footer class="foot">
+    <p class="flag">Free and open source</p>
+    <p>
+      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
+      <a href="/guide/">Guide</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+    </p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+  </footer>
+</body>
+</html>
