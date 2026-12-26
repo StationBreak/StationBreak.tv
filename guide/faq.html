@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="FAQ" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/faq.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/faq.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="FAQ" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"FAQ","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/faq.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"FAQ","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/faq.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,27 +44,36 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="faq">FAQ</h1>
 
 <p><strong>Do I need a media server?</strong>
-Yes. The app plays your own media from your own Jellyfin (12.0 or later) or Emby (4.8 or later) server. It has no content of its own. See
+Yes. The app plays your own media from your own Jellyfin (12.0 or later), Emby (4.8 or later) or Plex server. It has no content of its own. See
 <a href="/guide/server-setup.html">Set up your server</a>.</p>
 
 <p><strong>Does it need the internet?</strong>
-To watch, it only needs to reach your server. A server on your home network is enough. The Amazon version also contacts Amazon’s store for the optional Pro purchase.</p>
+To watch, it only needs to reach your server. A Plex server also needs plex.tv to sign in: see <a href="/privacy/">Privacy</a>. A server on your home network is enough. The Amazon version also contacts Amazon’s store for the optional Pro purchase.</p>
 
 <p><strong>Can I pause, or catch the start of a show I tuned in to late?</strong>
 Yes. Tuning in joins whatever is on, part-way through, but you can pause, go back as far as the start of the show
-that’s on, and skip ahead again up to where the channel is now. The channel’s schedule keeps running while you’re
-paused. A paused place is kept for 60 minutes after the screen stops; after that, the channel picks up live.</p>
+that’s on, and skip ahead again up to where the channel is now. While you are watching, with no banner, info panel or
+guide up, Left steps back and Right steps ahead. The channel’s schedule keeps running while you’re paused. A paused place is
+kept for 60 minutes after the screen stops; after that, the channel picks up live.</p>
 
 <p><strong>Why isn’t a channel in the guide today?</strong>
 A channel with nothing to air today is not in today’s guide, and comes back when it has something. <strong>Channels</strong> shows why a
 channel isn’t on, for example that nothing in your libraries fits it.</p>
 
+<p><strong>The guide is empty, or says “Getting the listings…”. What is it doing?</strong>
+While the first library sync runs, an empty guide says <strong>Getting the listings…</strong>. When that sync finishes, or rebuilt
+days land, the guide reloads by itself.</p>
+
 <p><strong>I changed my library. When do the channels change?</strong>
 The app reads the libraries again by itself. To read them now, choose <strong>Settings → Update library</strong> in the guide. Some
-lineup changes start with the next day’s schedule at 6 AM.</p>
+lineup changes start with the next day’s schedule at 6 AM standard time (7 AM on the clock during daylight saving
+time).</p>
 
 <p><strong>How do I turn Family Mode on, or off?</strong>
 In the guide, open the menu and choose <strong>Settings → Family Mode</strong>. The first time it asks you to choose a 4-digit PIN;
@@ -78,11 +87,11 @@ Both ask for the PIN. <strong>Turn off Family Mode</strong> can also clear your 
 in effect. See <a href="/guide/mature-content.html#turning-it-on-and-off">Mature content and Family Mode</a>.</p>
 
 <p><strong>I forgot my Family Mode PIN.</strong>
-On the PIN pad, choose <strong>Forgot PIN?</strong>. The TV shows a code: a server administrator approves it with Quick Connect in
+With a Jellyfin server, choose <strong>Forgot PIN?</strong> on the PIN pad. The TV shows a code: a server administrator approves it with Quick Connect in
 Jellyfin, and the PIN is cleared and Family Mode turned off. See
 <a href="/guide/mature-content.html#if-you-forget-the-pin">If you forget the PIN</a>.</p>
 
-<p>Quick Connect is Jellyfin’s, so an Emby server can’t reset the PIN. Clearing the app’s data on the TV removes it, and
+<p>Quick Connect is Jellyfin’s, so an Emby or Plex server can’t reset the PIN. Clearing the app’s data on the TV removes it, and
 also signs you out and removes your channels.</p>
 
 <p><strong>Can I set hours for when the TV is limited to Tots, Kids or Teens, or off the air?</strong>
@@ -95,14 +104,56 @@ Yes. On the <strong>Channels up to</strong> row in Settings, right under <strong
 Tots (channels 1 to 33), Kids (1 to 66) or Teens (1 to 99). While Family Mode is on, changing it asks for the PIN. See
 <a href="/guide/mature-content.html#choosing-how-far-it-reaches">Choosing how far it reaches</a>.</p>
 
+<p><strong>A title is on the wrong channel, or I don’t want it on my channels. What can I do?</strong>
+Hide it, or with Pro move it to the band it belongs on, or mark it explicit so it goes to After Hours. This is your
+household’s own list: it changes nothing on your server. See <a href="/guide/mature-content.html#hiding-and-moving-titles">Hiding and moving titles</a>.</p>
+
+<p><strong>Where do I see, or undo, what I’ve hidden or moved?</strong>
+In the guide, open the menu, choose <strong>Settings</strong> and then <strong>Lineup changes</strong>. Each row has an <strong>Undo</strong>. The list is the same with or
+without Pro. If your Pro has lapsed, you still see, and can undo, the moves and marks you made earlier. Someone who never
+had Pro only has hides. Hiding, moving or marking a title takes it out of the rest of today’s guide on the channels that
+may no longer carry it. Undo puts it back from the next day’s schedule at 6 AM standard time (7 AM on the clock during
+daylight saving time). Each row also says where the title is now, for example <strong>On 220 Golden Age Matinee</strong>, with its
+next airing, or <strong>Off the air</strong> for a hidden title, <strong>No channel carries it</strong>, or <strong>Not on the schedule yet</strong>.
+<strong>Rebuild rest of today</strong>, above the list, applies your changes to the rest of today’s guide now: hidden and moved
+titles drop from the rest of today, and a moved title can land on its new channel today.</p>
+
+<p><strong>How long do my channel changes take?</strong>
+In the guide, open the menu, choose <strong>Settings</strong> and then <strong>Channel change times</strong> (the last row). It lists your recent channel
+changes, the newest first, with how each one ended, how long the picture took and how it came, under one line with the
+typical and the slowest time. It is the same with or without Pro, and Family Mode does not shut it. It starts empty each
+time live TV starts, shows only numbers (no titles, channel names or server address), and nothing leaves the TV.</p>
+
+<p><strong>Does hiding a title ask for my PIN?</strong>
+Only if you’ve set a Family Mode PIN. A right PIN then covers further changes and undos for 5 minutes, and each one starts
+the 5 minutes over. The window ends if the app goes to the background or the screen turns off. See
+<a href="/guide/mature-content.html#the-pin-and-the-5-minute-grace-window">The PIN and the 5-minute grace window</a>.</p>
+
+<p><strong>Why can’t I move a title to Kids or Teens?</strong>
+A title rated R, NC-17 or TV-MA, or marked explicit, can’t be moved into Tots, Kids or Teens. See
+<a href="/guide/mature-content.html#the-limit">The limit</a>.</p>
+
+<p><strong>I hid a title, but it’s still on. Why?</strong>
+Hiding takes it out of the rest of today’s guide. What is on now stays on until it ends.</p>
+
 <p><strong>How do I sign out, or change server?</strong>
 In the guide, open the menu and choose <strong>Settings → Sign out</strong>. The app asks first, with <strong>Stay signed in</strong> highlighted, so
 pressing OK by accident keeps you signed in. Choose <strong>Sign out</strong> to sign out of this TV. You’ll need to sign in again on
-this TV, and you can pick another server then.</p>
+this TV, and you can pick another server then. On Plex the TV then says the server couldn’t be told: remove this TV in
+your Plex account’s list of devices if you want its access ended there.</p>
 
 <p><strong>What does “When changing channel” do?</strong>
 It chooses what shows for the moment a channel takes to tune in: the station’s <strong>Stand-by card</strong> (the default) or
 <strong>Static</strong>, like an old TV. It’s in <strong>Settings</strong> in the guide.</p>
+
+<p><strong>Can I watch in a 4:3 window, or with the look of an old tube TV?</strong>
+Yes, with StationBreak Pro. <strong>Settings → 4:3 picture frame</strong> frames every channel in a 4:3 window, and <strong>Show in 4:3</strong> on a
+channel in <strong>Channels</strong> does it for that channel only. <strong>Settings → CRT look</strong> adds faint scanlines and darker corners.
+Both are off until you turn them on. Family Mode does not lock them. See <a href="/guide/free-and-pro.html">Free and Pro</a>.</p>
+
+<p><strong>Some titles have more than one version. Which one plays?</strong>
+<strong>Settings → Playback → Default version</strong> chooses: <strong>Best</strong> (the default) plays the biggest picture this TV can play, and
+<strong>Lowest</strong> plays the smallest, to save data.</p>
 
 <p><strong>My server uses a self-signed certificate. Can I still use https?</strong>
 Yes. The app shows the certificate’s fingerprint and asks whether to trust it. See
@@ -113,14 +164,15 @@ The certificate is probably from a private certificate authority, which the app 
 <a href="/guide/certificates.html#what-doesnt-work">What doesn’t work</a>.</p>
 
 <p><strong>Does the app collect data about me?</strong>
-No. It talks to your media server, and the Amazon version talks to Amazon’s store for the optional Pro purchase.
-Crash reports are a separate, optional exception: they are off until you turn them on, and only then can the app
-send a crash report to the developer. See <a href="/privacy/">Privacy</a>.</p>
+No. It talks to your media server. If you sign in with Plex, it also talks to plex.tv. The Amazon version talks to
+Amazon’s store for the optional Pro purchase. Crash reports are a separate, optional exception: they are off until
+you turn them on, and only then can the app send a crash report to the developer. See <a href="/privacy/">Privacy</a>.</p>
 
 <p><strong>Is StationBreak free? What does Pro add?</strong>
 The app is free, with the channels it builds for you and up to 5 of your own. Pro is an optional one-time purchase in
-the Amazon Appstore version. It adds changing the lineup (switching built-in channels on or off, hiding, renumbering, reset) and more
-than 5 channels of your own. See <a href="/guide/free-and-pro.html">Free and Pro</a>.</p>
+the Amazon Appstore version. It adds changing the lineup (switching built-in channels on or off, hiding, renumbering,
+reset) and more than 5 channels of your own. It also adds the <strong>4:3 picture frame</strong>, showing one channel or every
+channel in a 4:3 window, and the <strong>CRT look</strong>. See <a href="/guide/free-and-pro.html">Free and Pro</a>.</p>
 
 <p><strong>Where can I buy Pro? What if I get a refund?</strong>
 Paid Pro is sold on Amazon, for Fire TV only. The GitHub download has Pro unlocked. After a refund your built-in
@@ -137,7 +189,7 @@ deleted. See <a href="/guide/free-and-pro.html#if-a-purchase-is-refunded">If a p
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>

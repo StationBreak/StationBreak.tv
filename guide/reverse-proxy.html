@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Reverse proxies" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/reverse-proxy.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/reverse-proxy.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="Reverse proxies" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Reverse proxies","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/reverse-proxy.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Reverse proxies","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/reverse-proxy.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,11 +44,15 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="reverse-proxies">Reverse proxies</h1>
 
-<p>Jellyfin often sits behind a reverse proxy such as Caddy, nginx or Traefik. The app works with one, including at a
-path such as <code class="language-plaintext highlighter-rouge">https://media.example.com/jellyfin</code>. Jellyfin’s own <a href="https://jellyfin.org/docs/general/post-install/networking/">networking
-documentation</a> covers the proxy configuration itself.</p>
+<p>A Jellyfin or Emby server often sits behind a reverse proxy such as Caddy, nginx or Traefik. The app works with one,
+including at a path such as <code class="language-plaintext highlighter-rouge">https://media.example.com/jellyfin</code>. Jellyfin’s own <a href="https://jellyfin.org/docs/general/post-install/networking/">networking
+documentation</a> covers the proxy configuration itself.
+Emby works the same way behind a proxy.</p>
 
 <p>What the app expects:</p>
 
@@ -57,7 +61,7 @@ documentation</a> covers the proxy configuration itself.</p>
 https, or from <code class="language-plaintext highlighter-rouge">/jellyfin</code> to <code class="language-plaintext highlighter-rouge">/jellyfin/</code>), the app stops and asks you to enter the address you use in a web
 browser. Copy it from the browser’s address bar after the page has loaded, without the part after the path
 (<code class="language-plaintext highlighter-rouge">/web/...</code>).</li>
-  <li><strong>Keep the path.</strong> The app sends every request under the path you typed, so the proxy must pass the whole Jellyfin
+  <li><strong>Keep the path.</strong> The app sends every request under the path you typed, so the proxy must pass the whole server
 API through at that path, not only the web pages.</li>
   <li><strong>Changing the address may mean signing in again.</strong> The sign-in is tied to the server and to the address (host,
 port and path) it was made at.</li>
@@ -75,7 +79,7 @@ steps. See <a href="/guide/certificates.html">Certificates and http</a> for the 
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>

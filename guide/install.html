@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Install" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/install.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/install.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="Install" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Install","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/install.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Install","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/install.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,6 +44,9 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="install">Install</h1>
 
 <h2 id="what-you-need">What you need</h2>
@@ -51,8 +54,8 @@
 <ul>
   <li>A Fire TV device running Fire OS 6 or later (Android 7.1 or later). The app is built for a TV remote: everything
 works with the D-pad, Select, Back and Menu buttons.</li>
-  <li>A <a href="https://jellyfin.org">Jellyfin</a> server (12.0 or later) or an <a href="https://emby.media">Emby</a> server (4.8 or later)
-that the TV can reach. See <a href="/guide/server-setup.html">Set up your server</a>.</li>
+  <li>A <a href="https://jellyfin.org">Jellyfin</a> server (12.0 or later), an <a href="https://emby.media">Emby</a> server (4.8 or later) or a
+<a href="https://www.plex.tv">Plex</a> server that the TV can reach. See <a href="/guide/server-setup.html">Set up your server</a>.</li>
 </ul>
 
 <h2 id="getting-the-app">Getting the app</h2>
@@ -60,9 +63,10 @@ that the TV can reach. See <a href="/guide/server-setup.html">Set up your server
 <p>Install StationBreak on Fire TV from the <a href="https://www.amazon.com/dp/B0HSKSTF84">Amazon Appstore listing</a>. That is the
 usual way.</p>
 
-<p>If you prefer to install by hand, StationBreak 1.0 is also on the
-<a href="https://github.com/StationBreak/stationbreaktv/releases">GitHub releases page</a>. Each release there lists the SHA-256 of
-each APK and the fingerprint of the certificate it is signed with. Check both before installing an APK by hand.</p>
+<p>If you prefer to install by hand, StationBreak is also on the
+<a href="https://github.com/StationBreak/stationbreaktv/releases">GitHub releases page</a>. Most releases there are notes only.
+A release that includes APK files lists the SHA-256 of each APK and the fingerprint of the certificate it is signed
+with. Check both before installing an APK by hand.</p>
 
 <p>A copy from an app store and a copy installed by hand can be signed with different keys. Then Android won’t install one
 over the other, so to switch you uninstall first, which removes the sign-in and the settings on that TV.</p>
@@ -82,7 +86,7 @@ over the other, so to switch you uninstall first, which removes the sign-in and 
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>

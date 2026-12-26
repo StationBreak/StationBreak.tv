@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Mature content and kids" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/mature-content.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/mature-content.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="Mature content and kids" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Mature content and kids","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/mature-content.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Mature content and kids","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/mature-content.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,11 +44,14 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="mature-content-and-kids">Mature content and kids</h1>
 
 <p>The app plays what is on your own server. It doesn’t supply, check or moderate that media, and it can’t know what is
 in your library better than you do. Its content controls are conveniences for the person who runs the server and
-knows what is on it. They are not a safety guarantee, and they don’t replace the controls in Jellyfin itself.</p>
+knows what is on it. They are not a safety guarantee, and they don’t replace the controls on your server.</p>
 
 <h2 id="what-the-app-does-by-default">What the app does by default</h2>
 
@@ -80,7 +83,7 @@ sources pick it, such as a collection.</li>
 exception: a channel whose rating limit is PG or lower follows the Kids rules, and one whose limit is TV-14 or lower
 follows the Teens rules, since the app numbers it in those bands. Titles with a horror, violence or adult keyword stay
 off it even when the rating would fit. A channel with a higher limit, or none, is unchanged. If you turn on
-<strong>Tots channel</strong> in the builder, it gets the Tots rules above.</li>
+<strong>Family channel</strong> in the builder and set <strong>Cap</strong> to <strong>Tots</strong>, it gets the Tots rules above.</li>
   <li><strong>Copies of After Hours stay adult.</strong> A copy of After Hours is always an adult channel. You aren’t asked, and you
 can’t choose otherwise or change it later. Copying After Hours is only for StationBreak Pro, as any change to a built-in
 channel is. If you copy its tags into a new custom channel by hand, the app can’t tell, and that channel is not marked adult.</li>
@@ -134,9 +137,108 @@ episode off the Tots, Kids and Teens channels. An episode whose series the app h
 either, and a grown-up channel with no rating limit and Odds &amp; Ends (199) leave it out as well, because its series
 could be explicit.</p>
 
+<h2 id="hiding-and-moving-titles">Hiding and moving titles</h2>
+
+<p>The app sometimes puts a title where it doesn’t belong, because your server’s information about it is thin or wrong. You
+can correct that on this TV, for your household. It is your own list. It is not a kids allowlist you build title by
+title, it doesn’t change anything on your server, and the app never writes to your server’s information about a title.</p>
+
+<ul>
+  <li><strong>Hide</strong> (free). The title leaves the rest of today’s guide and is not scheduled again. It stays in your library; it
+is just not on your channels.</li>
+  <li><strong>Move to band</strong> (Pro). Choose where the title belongs: <strong>Tots</strong>, <strong>Kids</strong>, <strong>Teens</strong> or <strong>Adults</strong>. It leaves
+the rest of today’s guide on channels it no longer belongs on, and is scheduled on channels in that band from the next
+day’s schedule.</li>
+  <li><strong>Mark explicit</strong> (Pro). The title goes to <strong>After Hours</strong>, the channel for adult content, from the next day’s
+schedule. It leaves the rest of today’s guide on channels that can’t carry it.</li>
+</ul>
+
+<p>Your choice beats the server’s rating and the app’s own placing, with one limit below. It works on a film, a series or a
+single episode. Hide a series and the series and all its episodes go. Hide one episode and only that episode goes. A
+move or an explicit mark on a series covers its episodes, unless an episode has a choice of its own.</p>
+
+<p>Each household keeps its own list: it is stored on this TV for the account that’s signed in, and two accounts on one
+TV don’t share one. A different TV has a different list.</p>
+
+<h3 id="where-to-change-a-title">Where to change a title</h3>
+
+<ul>
+  <li><strong>In the guide</strong>, move to the program, press Menu and choose <strong>Hide or move</strong> and the title’s name.</li>
+  <li><strong>In live TV</strong>, press OK to show what’s on, then OK again on <strong>Hide or move this title</strong>.</li>
+</ul>
+
+<p>If it is an episode, the app asks whether you mean <strong>This episode</strong> or <strong>The whole series</strong>. While you choose, and once you pick the series, the heading is the series’ name; if you pick the episode, it is the episode’s title.</p>
+
+<h3 id="the-limit">The limit</h3>
+
+<p>A title rated R, NC-17 or TV-MA, or one that is explicit, can’t be moved down into <strong>Tots</strong>, <strong>Kids</strong> or <strong>Teens</strong>. A
+title you marked explicit can’t either. The app doesn’t offer those bands for such a title, and it refuses if one is asked
+for. If you hide a title you had marked explicit, it stays under the limit, and putting the hide back gives the mark back.
+This is separate from how the app places titles by itself, which only ever moves a title up. Your own list may move a
+title to any band the limit allows.</p>
+
+<h3 id="the-lineup-changes-screen">The Lineup changes screen</h3>
+
+<p>Everything you’ve hidden, moved or marked explicit on this TV is on one screen: open the guide’s menu, choose
+<strong>Settings</strong>, then <strong>Lineup changes</strong>. It is there even when nothing in the guide is selected. Each row shows the
+title’s name, what you did to it (<strong>Hidden</strong>, <strong>Moved to Kids</strong>, <strong>Marked explicit</strong>), and <strong>Undo</strong>. A hidden series
+says <strong>Whole series</strong> and a hidden episode says <strong>Episode of</strong> and its series, so the two are never mixed up. A title
+that is no longer in your library shows as <strong>A title that is no longer in your library</strong>, and can still be undone.</p>
+
+<p>Each row also says where the title is now. A hidden title says <strong>Off the air</strong>. A moved or marked title says which
+channels carry it, <strong>On 220 Golden Age Matinee</strong>, or <strong>On … and 2 more</strong> when more than three do, and under that its next
+airing (<strong>Next: 8:00 PM on 220 Golden Age Matinee</strong>), <strong>On now, …</strong>, or <strong>Not on the schedule yet</strong>. A title no channel
+carries says <strong>No channel carries it</strong>. A title that is no longer in your library shows none of this.</p>
+
+<p>The list is in alphabetical order, with the titles that are gone at the end. Use Up and Down to move through a long
+list, and press OK to undo the one you’re on. Undoing a hide returns the title to its normal place; undoing a move or an
+explicit mark takes the title back to where the app would have put it.</p>
+
+<p><strong>Rebuild rest of today</strong>, above the list, applies your changes to the rest of today’s guide now; what is on air keeps
+playing. Hidden or moved titles drop from the rest of today on channels that may no longer carry them. A moved title
+the new channel admits can land on that channel for the rest of today. It says when there is nothing to rebuild, and
+with a Family Mode PIN set it asks for it as <strong>Undo</strong> does.</p>
+
+<p>The list is the same with or without Pro: it shows your hides, moves and explicit marks. If your Pro has ended, any move
+or mark you made before still shows, with a note, so you can take it back, and it keeps working until you do. Someone who
+never had Pro only has hides to show.
+While Family Mode is on, the <strong>Lineup changes</strong> row does nothing and says <strong>Turn off Family Mode first</strong>, the same as
+<strong>Hide or move</strong> in the menu.</p>
+
+<h3 id="when-a-change-shows">When a change shows</h3>
+
+<p>A title you hide, move or mark explicit comes out of the rest of today’s guide on the channels that may no longer carry
+it. Something else that fits fills its time, or a slate card when nothing does. The rest of the guide stays as it was,
+and what already aired stays in the guide. If the app is updating your library, the change to today’s guide waits until
+that is done. The guide changes at once, but a programme already playing on the TV carries on until you change channel
+or its slot ends.</p>
+
+<p>Anything that puts a title <strong>on</strong> a channel waits for the next day’s schedule, which starts at 6 AM standard time (7 AM
+on the clock during daylight saving time), unless you choose <strong>Rebuild rest of today</strong>. That covers the new band of a
+title you moved, After Hours for one you marked explicit, and a title you unhide or undo: today’s guide keeps the
+change until the next day, or until a rebuild applies it to the rest of today.</p>
+
+<h3 id="the-pin-and-the-5-minute-grace-window">The PIN and the 5-minute grace window</h3>
+
+<p>If you’ve set a Family Mode PIN, hiding, unhiding, moving, marking and undoing all need it. If you haven’t set one,
+there is no prompt: it is just a choice you make.</p>
+
+<p>So that fixing several titles in a row isn’t a chore, a right PIN opens a <strong>5-minute window</strong>. While it is open,
+further changes and undos don’t ask again, and <strong>each change starts the 5 minutes over</strong>. The window ends early when the
+app goes to the background (for example the TV goes to the home screen) or the screen turns off, and a restart of the
+app doesn’t keep it. It is only for this: it doesn’t turn off Family Mode and doesn’t change your hours of operation.
+The PIN pad is the same one as in Settings, and a wrong PIN counts toward the same wait.</p>
+
+<h3 id="family-mode-and-hours">Family Mode and hours</h3>
+
+<p>Your list doesn’t replace Family Mode or hours of operation. A hidden title is not
+scheduled, whatever the limit or the hour. A move or explicit mark only changes which channels may carry the title.
+Family Mode and the hours still decide which channels are shown at a given time, and a PIN that turns Family Mode off
+still overrides the hours.</p>
+
 <h2 id="the-stronger-lock-is-on-your-server">The stronger lock is on your server</h2>
 
-<p>Jellyfin’s own parental controls apply to everything the app shows. If an account has a maximum rating, blocked tags
+<p>Your server’s own parental controls apply to everything the app shows. If an account has a maximum rating, blocked tags
 or limited library access on the server, the app can only narrow that further, never get around it. To make sure an
 account can’t see something, set it up that way on the server, for the account that TV signs in with.</p>
 
@@ -181,7 +283,7 @@ says how many tries are left; after too many, the pad says how long to wait and 
 
 <p>While Family Mode is on, anything that could undo it does nothing and says <strong>Turn off Family Mode first</strong>: <strong>Channels</strong>
 and <strong>About</strong> this channel in the menu, a channel’s properties, and <strong>Libraries</strong>, <strong>Update library</strong> and <strong>Sign out</strong>
-in Settings. Flipping channels, opening the guide and watching all work as usual, and so do the look, screen fit and
+in Settings. The menu’s <strong>Hide or move</strong> row and Settings’ <strong>Lineup changes</strong> row, which edit your lineup, do nothing either. Flipping channels, opening the guide and watching all work as usual, and so do the look, screen fit and
 volume settings.</p>
 
 <h3 id="choosing-how-far-it-reaches">Choosing how far it reaches</h3>
@@ -219,7 +321,7 @@ boundary: the server’s account controls remain the real limit.</p>
 
 <h3 id="if-you-forget-the-pin">If you forget the PIN</h3>
 
-<p>Quick Connect is Jellyfin’s. On an Emby server the PIN can’t be reset from the TV; clearing the app’s data removes it,
+<p>Quick Connect is Jellyfin’s. On an Emby or Plex server the PIN can’t be reset from the TV; clearing the app’s data removes it,
 and also signs you out and removes your channels.</p>
 
 <p>On a Jellyfin server, when the PIN pad asks for the PIN (to turn Family Mode off, change the PIN or change the limit), choose <strong>Forgot PIN?</strong>
@@ -280,7 +382,7 @@ Pro is back.</p>
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>

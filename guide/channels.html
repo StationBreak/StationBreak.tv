@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Channels" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/channels.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/channels.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="Channels" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Channels","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/channels.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Channels","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/channels.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,6 +44,9 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="channels">Channels</h1>
 
 <h2 id="built-in-channels">Built-in channels</h2>
@@ -52,7 +55,9 @@
 based on genre, rating and similar metadata. Each show or film gets one home channel, so the same title doesn’t turn
 up everywhere. A channel with nothing to air today is hidden from the guide and comes back when it has something.</p>
 
-<p>The schedule is worked out on each TV from your library, and a new day’s schedule starts at 6 AM.</p>
+<p>The schedule is worked out on each TV from your library, and a new day’s schedule starts at 6 AM standard
+time. While daylight saving time is on, that shows as 7 AM on the TV’s clock, because the start doesn’t move with the
+clocks. A TV in a zone with no daylight saving time always shows 6 AM.</p>
 
 <h2 id="the-channels-screen">The Channels screen</h2>
 
@@ -61,6 +66,9 @@ up everywhere. A channel with nothing to air today is hidden from the guide and 
 
 <ul>
   <li><strong>Watch</strong> it;</li>
+  <li><strong>Show in 4:3</strong> a channel that is on the air, so it plays in a 4:3 window; <strong>Show full screen</strong> puts it back.
+<strong>Show in 4:3</strong> is part of StationBreak Pro. The choice changes only how this TV shows the channel, not your lineup.
+Family Mode does not lock it. See <a href="/guide/free-and-pro.html">Free and Pro</a>;</li>
   <li><strong>Copy to customise</strong> a built-in channel. Built-in channels can’t be edited: a copy becomes your own channel that you
 edit freely. A copy of <strong>After Hours</strong> is always an adult channel and can’t be changed to anything else; copying it is
 only for StationBreak Pro;</li>
@@ -70,6 +78,14 @@ the two. <strong>Default number</strong> puts it back.</li>
 </ul>
 
 <p>Channel numbers and switched-off channels are kept per TV.</p>
+
+<h3 id="forget-this-accounts-channels">Forget this account’s channels</h3>
+
+<p>The last line of the Channels screen, under <strong>Reset channels</strong>, is <strong>Forget this account’s channels</strong>. It is free for
+everyone. It removes all of this account’s channels from this TV: the built-in ones, the channels you made, their
+numbers and the ones you switched off. Your library and your server are not touched. The TV picks new channels at the
+next library update. It asks first, and the cursor starts on <strong>Cancel</strong>; Back also cancels. Like a reset, it is not
+offered while channels can’t be changed on this TV. Signing out never forgets your channels.</p>
 
 <h3 id="custom-channels">Custom channels</h3>
 
@@ -90,9 +106,10 @@ a built-in channel holds is taken.</p>
 <p>Choose <strong>New channel</strong>. Three steps:</p>
 
 <ol>
-  <li><strong>Sources</strong>: what can air. Libraries, Collections, Tags, Genres, or <strong>Choose shows and films</strong> by name. Then
-<strong>Only include</strong> (genres, years, runtime, only films or only shows, a rating limit) and <strong>Leave out</strong> anything you
-don’t want.</li>
+  <li><strong>Sources</strong>: what can air. Libraries, Collections, Tags, Genres, or <strong>Choose shows and films</strong> by name. When you
+<strong>Choose shows and films</strong>, each result says whether it is a <strong>Film</strong> or a <strong>Show</strong>, with its year when the library
+has one (<strong>Film · 1927</strong>). A search with no match says <strong>Nothing found</strong>. Then <strong>Only include</strong> (genres, years,
+runtime, only films or only shows, a rating limit) and <strong>Leave out</strong> anything you don’t want.</li>
   <li><strong>How it plays</strong>:
     <ul>
       <li><strong>Shuffle</strong>: random order; no show plays more episodes in a row than its limit while others wait.</li>
@@ -100,7 +117,8 @@ don’t want.</li>
       <li><strong>In order</strong>: one show start to finish, then the next, oldest first.</li>
     </ul>
 
-    <p>You can cap <strong>Episodes in a row</strong> and <strong>Films of a collection in a row</strong>.</p>
+    <p>You can cap <strong>Episodes in a row</strong> and <strong>Films of a collection in a row</strong>. Turn on <strong>Family channel</strong> and set <strong>Cap</strong>
+to <strong>Tots</strong>, <strong>Kids</strong> or <strong>Teens</strong> to hold the channel to that band.</p>
   </li>
   <li><strong>Name and number</strong>.</li>
 </ol>
@@ -111,11 +129,12 @@ don’t want.</li>
 <h2 id="tots-channels">Tots channels</h2>
 
 <p>Tots channels (numbers 1 to 33) show only titles made for kids and rated within the Tots limit. Unrated titles are left out. This holds
-whatever the channel’s sources say: the builder lists what it skipped (“Not made for kids”, “Rated above the Tots
-limit”).</p>
+whatever the channel’s sources say. The builder lists what it skipped with the app’s words: “Not made for kids”,
+and “Rated above the kids limit”.</p>
 
-<p>Turn on <strong>Tots channel</strong> in the builder to make your own. Tots channels use their own band of numbers. The words for
-the bands and for Family Mode are in the <a href="/guide/glossary.html">glossary</a>.</p>
+<p>Turn on <strong>Family channel</strong> in the builder and set <strong>Cap</strong> to <strong>Tots</strong> to make your own Tots channel. Kids and Teens
+caps work the same way for those bands. Tots channels use their own band of numbers. The words for the bands and for
+Family Mode are in the <a href="/guide/glossary.html">glossary</a>.</p>
 
   </main>
   <footer class="foot">
@@ -127,7 +146,7 @@ the bands and for Family Mode are in the <a href="/guide/glossary.html">glossary
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>
