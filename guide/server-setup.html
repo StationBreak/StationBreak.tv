@@ -9,8 +9,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="Set up your server" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin library, for Fire TV." />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
 <link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html" />
 <meta property="og:url" content="https://stationbreak.tv/guide/server-setup.html" />
 <meta property="og:site_name" content="StationBreak" />
@@ -21,7 +21,7 @@
 <meta property="twitter:title" content="Set up your server" />
 <meta name="twitter:site" content="@" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin library, for Fire TV.","headline":"Set up your server","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/server-setup.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Set up your server","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/server-setup.html"}</script>
 <!-- End Jekyll SEO tag -->
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,12 +44,15 @@
     </nav>
   </header>
   <main id="content" class="doc">
+    
+    <p class="crumb"><a href="/guide/">Guide</a></p>
+    
     <h1 id="set-up-your-server">Set up your server</h1>
 
 <h2 id="server-version">Server version</h2>
 
 <p>The app needs Jellyfin <strong>12.0 or later</strong> or Emby <strong>4.8 or later</strong>. An older server is refused with a message naming
-the version it needs. Jellyfin 10.x is not supported.</p>
+the version it needs. Jellyfin 10.x is not supported. Plex is supported too, and signs in differently (see below).</p>
 
 <p>The server must have finished its first-time setup (the setup wizard in the server’s web page).</p>
 
@@ -69,13 +72,27 @@ it may ask you first: see <a href="/guide/certificates.html">Certificates and ht
 
 <h2 id="sign-in">Sign in</h2>
 
-<p>Sign in with your server username and password. A Jellyfin server also offers <strong>Quick Connect</strong> (approve the code
+<p>On Jellyfin and Emby, sign in with your server username and password. A Jellyfin server also offers <strong>Quick Connect</strong> (approve the code
 from another signed-in Jellyfin app or the web page). Quick Connect has to be turned on in the server’s settings; when
-it isn’t, the app says so and you use the password instead.</p>
+it isn’t, the app says so and you use the password instead. Emby has no Quick Connect.</p>
+
+<h3 id="plex">Plex</h3>
+
+<p>Plex signs in with a code, not a password. On the Connect screen choose <strong>Sign in with Plex</strong>. The TV shows a short code:
+on a phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a>, sign in to Plex if asked, and enter it. The code runs
+out after a few minutes; press OK for a new one. If your Plex account reaches more than one server, the TV asks which one
+to use; otherwise it goes on by itself. If you type a Plex server’s address on the Connect screen and choose <strong>Test</strong>, the
+app recognises it and points you to <strong>Sign in with Plex</strong>. Signing in this way means the TV talks to Plex’s service as well as
+your server: see <a href="/privacy/">Privacy</a>.</p>
+
+<p>Only a Plex server’s movie and TV show libraries are used; other kinds (music, photos) are skipped. Signing out removes the sign-in from this TV, but
+the app can’t tell Plex, so the TV stays in your Plex account’s list of devices until you remove it there. The Family Mode PIN
+can’t be reset from the TV on Plex (see <a href="/guide/mature-content.html#if-you-forget-the-pin">If you forget the PIN</a>).</p>
 
 <p>Any account works, admin or not. The account must be allowed to play media: if the server refuses, ask whoever runs
 it to check that this account and this TV are allowed. The TV keeps only the sign-in token the server issues, stored
-encrypted, never the password. You can revoke that token from the server’s dashboard, under its devices list.</p>
+encrypted, never the password. On Jellyfin and Emby you can revoke that token from the server’s dashboard, under its
+devices list. On Plex, remove this TV from your Plex account’s list of devices at plex.tv.</p>
 
 <h2 id="choose-libraries">Choose libraries</h2>
 
@@ -95,11 +112,12 @@ Titles that get a rating such as G, PG or TV-PG then fill the channel.</p>
 <h2 id="playback-and-transcoding">Playback and transcoding</h2>
 
 <p>The app plays files directly when the TV can decode them. When it can’t, it asks your server to transcode, so leave
-transcoding allowed for the account if some of your files use formats an older Fire TV can’t play.</p>
+transcoding allowed for the account if some of your files use formats an older Fire TV can’t play. That applies to
+Jellyfin, Emby and Plex.</p>
 
-<p>If dialogue is too quiet on a stereo TV, whoever runs the server can try Jellyfin’s <strong>Stereo downmix algorithm</strong> and
-<strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>. See
-<a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>. These settings only
+<p>On Jellyfin, if dialogue is too quiet on a stereo TV, whoever runs the server can try Jellyfin’s <strong>Stereo downmix
+algorithm</strong> and <strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>.
+See <a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>. These settings only
 change audio the server itself downmixes to stereo, such as a surround track it converts to two channels. They do not
 change audio that is played directly or decoded on the TV. For the app’s own levelling, see
 <a href="/guide/volume-levelling.html">Volume levelling</a>.</p>
@@ -114,7 +132,7 @@ change audio that is played directly or decoded on the TV. For the app’s own l
       <a href="/support/">Support</a> ·
       <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
     </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin server.</p>
+    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
     <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
   </footer>
 </body>
