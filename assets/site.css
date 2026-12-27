@@ -127,14 +127,14 @@ main.hub { max-width: 72rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
 .scope b { color: var(--cream); }
 .sec-flag { font: 700 0.8125rem/1.4 var(--tele); letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; }
 .topics { list-style: none; margin: 0 0 2.25rem; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(3, 1fr); }
-.topic { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 0.9rem 1rem 1rem; text-decoration: none; color: var(--cream); }
+.topic { display: block; height: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 0.9rem 1rem 1rem; text-decoration: none; color: var(--cream); }
 .topic:hover { border-color: var(--muted); color: var(--cream); }
 .topic .t { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-weight: 700; font-size: 1.1rem; }
 .topic .t .go { color: var(--orange); font-weight: 700; }
 .topic .d { display: block; color: var(--grey); font-size: 0.95rem; line-height: 1.45; margin-top: 0.25rem; }
 .topic .pro { font: 700 0.6875rem/1.3 var(--tele); letter-spacing: 0.1em; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0.05rem 0.35rem; margin-left: 0.4rem; vertical-align: 0.15em; }
 .shared { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
-.shared a { display: block; border: 1px solid var(--line); border-radius: 2px; padding: 0.75rem 1rem; text-decoration: none; color: var(--cream); }
+.shared a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 2px; padding: 0.75rem 1rem; text-decoration: none; color: var(--cream); }
 .shared a:hover { border-color: var(--muted); color: var(--cream); }
 .shared .t { font-weight: 700; }
 .shared .d { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
@@ -150,11 +150,11 @@ main.doc.wide { max-width: 52rem; }
 .bluf table { margin: 0 0 0.75rem; width: 100%; display: table; }
 .bluf .after { margin: 0; font-size: 1rem; color: var(--grey); }
 .bluf table th, .bluf table td { padding: 0.28rem 0.7rem; vertical-align: top; }
-.band { display: inline-flex; align-items: center; gap: 0.55rem; padding-left: 0; border-left: 0; font-weight: 700; }
-.band::before { content: ""; display: inline-block; width: 4px; height: 1.15em; border-radius: 1px; background: currentColor; }
-.band.tots::before { background: #6FCF97; }
-.band.kids::before { background: #5AB0E8; }
-.band.teens::before { background: #A98BE8; }
+.band-tag { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0; margin: 0; max-width: none; font-weight: 700; }
+.band-tag::before { content: ""; display: inline-block; width: 4px; height: 1.15em; border-radius: 1px; background: currentColor; }
+.band-tag.tots::before { background: #6FCF97; }
+.band-tag.kids::before { background: #5AB0E8; }
+.band-tag.teens::before { background: #A98BE8; }
 .play-note { margin: 0 0 1.25rem; padding: 0.45rem 0.8rem; border-left: 3px solid var(--line); background: var(--panel); color: var(--grey); font-size: 0.975rem; border-radius: 0 2px 2px 0; }
 details { border: 1px solid var(--line); border-radius: 2px; background: var(--panel); margin: 0.6rem 0; }
 details summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
