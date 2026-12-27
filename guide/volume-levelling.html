@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1C1B19">
-  <!-- Begin Jekyll SEO tag v2.8.0 -->
 <title>Volume levelling | StationBreak</title>
-<meta name="generator" content="Jekyll v3.10.0" />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
+<link rel="canonical" href="https://stationbreak.tv/guide/volume-levelling.html" />
 <meta property="og:title" content="Volume levelling" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<link rel="canonical" href="https://stationbreak.tv/guide/volume-levelling.html" />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
 <meta property="og:url" content="https://stationbreak.tv/guide/volume-levelling.html" />
 <meta property="og:site_name" content="StationBreak" />
 <meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
@@ -19,18 +17,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
 <meta property="twitter:title" content="Volume levelling" />
-<meta name="twitter:site" content="@" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Volume levelling","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/volume-levelling.html"}</script>
-<!-- End Jekyll SEO tag -->
-
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="">
+<body>
   <a class="skip" href="#content">Skip to the content</a>
   <header class="bar">
     <a class="brand" href="/">
@@ -43,47 +36,36 @@
       <a href="/support/">Support</a>
     </nav>
   </header>
-  <main id="content" class="doc">
-    
-    <p class="crumb"><a href="/guide/">Guide</a></p>
-    
+<div class="switch-wrap"><div class="switch">
+  <span class="lbl">Your device</span>
+  <nav class="tabs" aria-label="Choose your device">
+    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
+    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
+    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
+  </nav>
+</div></div>
+  <main id="content" class="doc wide">
+    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+
     <h1 id="volume-levelling">Volume levelling</h1>
-
-<p>Volume levelling keeps loud and quiet shows closer in volume, so you reach for the remote less. It is called <strong>Even
-out volume</strong> in the app. It is free.</p>
-
-<h2 id="what-it-does">What it does</h2>
-
-<p>The app measures how loud the sound is as it plays. It then raises or lowers the volume slowly toward a steady
-level, and a peak limiter stops sudden loud sounds from clipping.</p>
-
-<p>All of this happens on the TV, on the sound the TV has decoded. Nothing is sent anywhere, and your server needs no
-setting for it. The app does not use any loudness value from your server.</p>
-
-<p>The first few seconds of a new show settle faster than the rest, so a show that starts too loud or too quiet comes
-into line quickly.</p>
-
-<h2 id="turn-it-on-or-off">Turn it on or off</h2>
-
-<p>It is <strong>on</strong> by default. To change it, open the guide’s menu and choose <strong>Settings → Playback → Even out volume</strong>. Turn
-it off if you want the original sound. The choice is kept on that TV.</p>
-
-<h2 id="what-it-cant-do">What it can’t do</h2>
-
-<p>It can’t change Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD sound that the app sends straight to
-the TV or a receiver. That sound is passed on as it is, so the app never gets to adjust it, and it isn’t levelled.</p>
-
-<p>For those, you can:</p>
-
-<ul>
-  <li>use the TV’s or receiver’s own night mode or volume levelling;</li>
-  <li>choose an AAC audio track while you watch, if the show has one.</li>
-</ul>
-
-<p>Surround sound that your TV decodes itself, and sound your server converts to stereo, are levelled as normal. If
-dialogue is quiet on a stereo TV because the server mixes surround down to stereo, see
-<a href="/guide/server-setup.html#playback-and-transcoding">Playback and transcoding</a>.</p>
-
+    <div class="bluf">
+      <p class="bluf-label">Bottom line</p>
+      <p><strong>Volume levelling keeps loud and quiet shows closer in volume, so you reach for the remote less.</strong> It’s called <strong>Even out volume</strong> in the app, it’s free, and it’s on by default. To turn it off, open the guide’s menu and choose <strong>Settings → Playback → Even out volume</strong>.</p>
+    </div>
+    <h2 id="what-it-cant-do">When it won’t change the sound</h2>
+    <p>Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD sound that the app sends straight to the TV or a receiver is passed on as it is, so it isn’t levelled. For those, use the TV’s or receiver’s own night mode or volume levelling, or choose an AAC audio track while you watch, if the show has one.</p>
+    <p>Surround sound that your TV decodes itself, and sound your server converts to stereo, are levelled as normal.</p>
+    <p class="more-flag">More details · open what you need</p>
+    <details id="what-it-does"><summary>How it works</summary><div>
+      <p>The app measures how loud the sound is as it plays. It then raises or lowers the volume slowly toward a steady level, and a peak limiter stops sudden loud sounds from clipping.</p>
+      <p>All of this happens on the TV, on the sound the TV has decoded. Nothing is sent anywhere, and your server needs no setting for it. The app does not use any loudness value from your server.</p>
+      <p>The first few seconds of a new show settle faster than the rest, so a show that starts too loud or too quiet comes into line quickly.</p>
+      <p id="turn-it-on-or-off">The choice is kept on that TV.</p>
+    </div></details>
+    <details><summary>Quiet dialogue on a stereo TV (Jellyfin)</summary><div>
+      <p>If dialogue is quiet on a stereo TV because the server mixes surround down to stereo, whoever runs the server can try Jellyfin’s <strong>Stereo downmix algorithm</strong> and <strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>. See <a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>.</p>
+      <p>These settings only change audio the server itself downmixes to stereo. They do not change audio that is played directly or decoded on the TV.</p>
+    </div></details>
   </main>
   <footer class="foot">
     <p class="flag">Free and open source</p>
