@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1C1B19">
-  <!-- Begin Jekyll SEO tag v2.8.0 -->
 <title>Install | StationBreak</title>
-<meta name="generator" content="Jekyll v3.10.0" />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
+<link rel="canonical" href="https://stationbreak.tv/guide/install.html" />
 <meta property="og:title" content="Install" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<link rel="canonical" href="https://stationbreak.tv/guide/install.html" />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
 <meta property="og:url" content="https://stationbreak.tv/guide/install.html" />
 <meta property="og:site_name" content="StationBreak" />
 <meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
@@ -19,18 +17,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
 <meta property="twitter:title" content="Install" />
-<meta name="twitter:site" content="@" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Install","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/install.html"}</script>
-<!-- End Jekyll SEO tag -->
-
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="">
+<body>
   <a class="skip" href="#content">Skip to the content</a>
   <header class="bar">
     <a class="brand" href="/">
@@ -43,39 +36,35 @@
       <a href="/support/">Support</a>
     </nav>
   </header>
-  <main id="content" class="doc">
-    
-    <p class="crumb"><a href="/guide/">Guide</a></p>
-    
+<div class="switch-wrap"><div class="switch">
+  <span class="lbl">Your device</span>
+  <nav class="tabs" aria-label="Choose your device">
+    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
+    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
+    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
+  </nav>
+</div></div>
+  <main id="content" class="doc wide">
+    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+
     <h1 id="install">Install</h1>
-
-<h2 id="what-you-need">What you need</h2>
-
-<ul>
-  <li>A Fire TV device running Fire OS 6 or later (Android 7.1 or later). The app is built for a TV remote: everything
-works with the D-pad, Select, Back and Menu buttons.</li>
-  <li>A <a href="https://jellyfin.org">Jellyfin</a> server (12.0 or later), an <a href="https://emby.media">Emby</a> server (4.8 or later) or a
-<a href="https://www.plex.tv">Plex</a> server that the TV can reach. See <a href="/guide/server-setup.html">Set up your server</a>.</li>
-</ul>
-
-<h2 id="getting-the-app">Getting the app</h2>
-
-<p>Install StationBreak on Fire TV from the <a href="https://www.amazon.com/dp/B0HSKSTF84">Amazon Appstore listing</a>. That is the
-usual way.</p>
-
-<p>If you prefer to install by hand, StationBreak is also on the
-<a href="https://github.com/StationBreak/stationbreaktv/releases">GitHub releases page</a>. Most releases there are notes only.
-A release that includes APK files lists the SHA-256 of each APK and the fingerprint of the certificate it is signed
-with. Check both before installing an APK by hand.</p>
-
-<p>A copy from an app store and a copy installed by hand can be signed with different keys. Then Android won’t install one
-over the other, so to switch you uninstall first, which removes the sign-in and the settings on that TV.</p>
-
-<h2 id="testers">Testers</h2>
-
-<p>Testers install builds made by CI. The steps are in
-<a href="https://github.com/StationBreak/stationbreaktv/blob/main/docs/testing/install-ci-apk.md">Install a CI build on a Fire TV</a>.</p>
-
+    <div class="bluf">
+      <p class="bluf-label">Bottom line</p>
+      <p><strong>Install StationBreak from the Amazon Appstore on a Fire TV.</strong> You also need a Jellyfin, Emby or Plex server the TV can reach. Google Play is a closed beta on Android TV and Google TV.</p>
+    </div>
+    <h2 id="what-you-need">What you need</h2>
+    <ul>
+      <li>A Fire TV running Fire OS 6 or later (Android 7.1 or later). Everything works with the D-pad, Select, Back and Menu.</li>
+      <li>A <a href="https://jellyfin.org">Jellyfin</a> server (12.0 or later), an <a href="https://emby.media">Emby</a> server (4.8 or later) or a <a href="https://www.plex.tv">Plex</a> server. See <a href="/guide/server-setup.html">Set up your server</a>.</li>
+    </ul>
+    <h2 id="getting-the-app">Getting the app</h2>
+    <p>Install from the <a href="https://www.amazon.com/dp/B0HSKSTF84">Amazon Appstore listing</a>. That is the usual way.</p>
+    <p>To install by hand, use the <a href="https://github.com/StationBreak/stationbreaktv/releases">GitHub releases page</a>. A release that includes APK files lists each APK’s SHA-256 and the signing certificate fingerprint. Check both before installing.</p>
+    <p>A store copy and a hand-installed copy can be signed with different keys. Android will not install one over the other, so uninstall first. That removes the sign-in and settings on that TV.</p>
+    <h2 id="google-play">Google Play</h2>
+    <p>Google Play is a closed beta for Android TV and Google TV. Install it only if you were invited. The closed beta hides Pro: there is no Pro purchase on that build.</p>
+    <h2 id="testers">Testers</h2>
+    <p>Testers install builds made by CI. The steps are in <a href="https://github.com/StationBreak/stationbreaktv/blob/main/docs/testing/install-ci-apk.md">Install a CI build on a Fire TV</a>.</p>
   </main>
   <footer class="foot">
     <p class="flag">Free and open source</p>

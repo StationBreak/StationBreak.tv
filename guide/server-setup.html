@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1C1B19">
-  <!-- Begin Jekyll SEO tag v2.8.0 -->
 <title>Set up your server | StationBreak</title>
-<meta name="generator" content="Jekyll v3.10.0" />
+<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
+<link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html" />
 <meta property="og:title" content="Set up your server" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV." />
-<link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html" />
+<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
 <meta property="og:url" content="https://stationbreak.tv/guide/server-setup.html" />
 <meta property="og:site_name" content="StationBreak" />
 <meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
@@ -19,18 +17,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
 <meta property="twitter:title" content="Set up your server" />
-<meta name="twitter:site" content="@" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Live TV channels built from your own Jellyfin, Emby or Plex library, for Fire TV.","headline":"Set up your server","image":"https://stationbreak.tv/assets/social.png","url":"https://stationbreak.tv/guide/server-setup.html"}</script>
-<!-- End Jekyll SEO tag -->
-
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="">
+<body>
   <a class="skip" href="#content">Skip to the content</a>
   <header class="bar">
     <a class="brand" href="/">
@@ -43,85 +36,45 @@
       <a href="/support/">Support</a>
     </nav>
   </header>
-  <main id="content" class="doc">
-    
-    <p class="crumb"><a href="/guide/">Guide</a></p>
-    
+<div class="switch-wrap"><div class="switch">
+  <span class="lbl">Your device</span>
+  <nav class="tabs" aria-label="Choose your device">
+    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
+    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
+    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
+  </nav>
+</div></div>
+  <main id="content" class="doc wide">
+    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+
     <h1 id="set-up-your-server">Set up your server</h1>
-
-<h2 id="server-version">Server version</h2>
-
-<p>The app needs Jellyfin <strong>12.0 or later</strong> or Emby <strong>4.8 or later</strong>. An older server is refused with a message naming
-the version it needs. Jellyfin 10.x is not supported. Plex is supported too, and signs in differently (see below).</p>
-
-<p>The server must have finished its first-time setup (the setup wizard in the server’s web page).</p>
-
-<h2 id="connect">Connect</h2>
-
-<p>A fresh install opens on a welcome screen. Choose <strong>Get started</strong>. On the next screen, type the server’s address in <strong>Server address</strong>, then choose <strong>Test</strong>. The app does not search
-your network for servers. Any of these forms work:</p>
-
-<ul>
-  <li>a name and port: <code class="language-plaintext highlighter-rouge">jellyfin.local:8096</code></li>
-  <li>an IP address and port: <code class="language-plaintext highlighter-rouge">192.168.1.20:8096</code></li>
-  <li>a full address with a path: <code class="language-plaintext highlighter-rouge">https://media.example.com/jellyfin</code></li>
-</ul>
-
-<p>With no <code class="language-plaintext highlighter-rouge">http://</code> or <code class="language-plaintext highlighter-rouge">https://</code>, the app tries https first and then http. When a connection would not be encrypted,
-it may ask you first: see <a href="/guide/certificates.html">Certificates and http</a>. Testing the address sends no password.</p>
-
-<h2 id="sign-in">Sign in</h2>
-
-<p>On Jellyfin and Emby, sign in with your server username and password. A Jellyfin server also offers <strong>Quick Connect</strong> (approve the code
-from another signed-in Jellyfin app or the web page). Quick Connect has to be turned on in the server’s settings; when
-it isn’t, the app says so and you use the password instead. Emby has no Quick Connect.</p>
-
-<h3 id="plex">Plex</h3>
-
-<p>Plex signs in with a code, not a password. On the Connect screen choose <strong>Sign in with Plex</strong>. The TV shows a short code:
-on a phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a>, sign in to Plex if asked, and enter it. The code runs
-out after a few minutes; press OK for a new one. If your Plex account reaches more than one server, the TV asks which one
-to use; otherwise it goes on by itself. If you type a Plex server’s address on the Connect screen and choose <strong>Test</strong>, the
-app recognises it and points you to <strong>Sign in with Plex</strong>. Signing in this way means the TV talks to Plex’s service as well as
-your server: see <a href="/privacy/">Privacy</a>.</p>
-
-<p>Only a Plex server’s movie and TV show libraries are used; other kinds (music, photos) are skipped. Signing out removes the sign-in from this TV, but
-the app can’t tell Plex, so the TV stays in your Plex account’s list of devices until you remove it there. The Family Mode PIN
-can’t be reset from the TV on Plex (see <a href="/guide/mature-content.html#if-you-forget-the-pin">If you forget the PIN</a>).</p>
-
-<p>Any account works, admin or not. The account must be allowed to play media: if the server refuses, ask whoever runs
-it to check that this account and this TV are allowed. The TV keeps only the sign-in token the server issues, stored
-encrypted, never the password. On Jellyfin and Emby you can revoke that token from the server’s dashboard, under its
-devices list. On Plex, remove this TV from your Plex account’s list of devices at plex.tv.</p>
-
-<h2 id="choose-libraries">Choose libraries</h2>
-
-<p>Pick which of the server’s libraries feed the channels. Change the choice later from the guide: <strong>Settings →
-Libraries</strong>. <strong>Settings → Update library</strong> reads the libraries again straight away.</p>
-
-<p>Channels are built from the metadata your server keeps for every title: genres, ratings, studios, tags and the like. The
-better your library’s metadata, the better the channels. Library names and folder layout don’t matter. If you made
-collections on your server, the built-in channels can use them: turn on <strong>Use my collections</strong> in <strong>Channels</strong>.</p>
-
-<p><strong>Anime and age ratings.</strong> Kids channels (numbers 34 to 66), <strong>Little Spirits</strong> (family anime, including Studio Ghibli) among them, only
-air titles that carry an age rating, and a title with no rating counts as adult. The AniList and AniDB plugins don’t
-write an age rating to Jellyfin, so a library whose anime comes only from them leaves Little Spirits empty. Add a
-metadata source that does write one, TMDb or TVDb, to the library’s metadata downloaders, then refresh the metadata.
-Titles that get a rating such as G, PG or TV-PG then fill the channel.</p>
-
-<h2 id="playback-and-transcoding">Playback and transcoding</h2>
-
-<p>The app plays files directly when the TV can decode them. When it can’t, it asks your server to transcode, so leave
-transcoding allowed for the account if some of your files use formats an older Fire TV can’t play. That applies to
-Jellyfin, Emby and Plex.</p>
-
-<p>On Jellyfin, if dialogue is too quiet on a stereo TV, whoever runs the server can try Jellyfin’s <strong>Stereo downmix
-algorithm</strong> and <strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>.
-See <a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>. These settings only
-change audio the server itself downmixes to stereo, such as a surround track it converts to two channels. They do not
-change audio that is played directly or decoded on the TV. For the app’s own levelling, see
-<a href="/guide/volume-levelling.html">Volume levelling</a>.</p>
-
+    <div class="bluf">
+      <p class="bluf-label">Bottom line</p>
+      <p><strong>Type your server’s address, sign in, then pick the libraries that feed the channels.</strong> StationBreak needs Jellyfin 12.0 or later, Emby 4.8 or later, or Plex. It does not search the network for servers.</p>
+    </div>
+    <h2 id="server-version">Server version</h2>
+    <p>An older Jellyfin or Emby server is refused with a message naming the version it needs. Jellyfin 10.x is not supported. The server must have finished its first-time setup.</p>
+    <h2 id="connect">Connect</h2>
+    <p>A fresh install opens on a welcome screen. Choose <strong>Get started</strong>. Type the server’s address in <strong>Server address</strong>, then choose <strong>Test</strong>. Any of these forms work:</p>
+    <ul>
+      <li>a name and port: <code>jellyfin.local:8096</code></li>
+      <li>an IP address and port: <code>192.168.1.20:8096</code></li>
+      <li>a full address with a path: <code>https://media.example.com/jellyfin</code></li>
+    </ul>
+    <p>With no <code>http://</code> or <code>https://</code>, the app tries https first and then http. See <a href="/guide/certificates.html">Certificates and http</a>. Testing the address sends no password.</p>
+    <h2 id="sign-in">Sign in</h2>
+    <p>On Jellyfin and Emby, sign in with your username and password. Jellyfin also offers <strong>Quick Connect</strong> when it is turned on in the server’s settings. Emby has no Quick Connect.</p>
+    <h3 id="plex">Plex</h3>
+    <p>Plex signs in with a code. Choose <strong>Sign in with Plex</strong>. On a phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a> and enter the code. If your account reaches more than one server, the TV asks which one to use. See <a href="/privacy/">Privacy</a>.</p>
+    <p>Only movie and TV show libraries are used. Signing out removes the sign-in from this TV, but the TV stays in your Plex device list until you remove it there. The Family Mode PIN can’t be reset from the TV on Plex.</p>
+    <p>Any account works if it is allowed to play media. The TV keeps only the sign-in token, never the password.</p>
+    <h2 id="choose-libraries">Choose libraries</h2>
+    <p>Pick which libraries feed the channels. Change the choice later from <strong>Settings → Library → Libraries</strong>. <strong>Settings → Library → Update library</strong> reads the libraries again straight away.</p>
+    <p>Channels are built from metadata: genres, ratings, studios and tags. Library names and folders don’t matter. Turn on <strong>Use my collections</strong> in <strong>Channels</strong> if you made collections on the server.</p>
+    <p><strong>Anime and age ratings.</strong> Kids channels, including <strong>Little Spirits</strong>, only air titles that carry an age rating. The AniList and AniDB plugins don’t write one to Jellyfin. Add TMDb or TVDb, then refresh the metadata.</p>
+    <h2 id="playback-and-transcoding">Playback and transcoding</h2>
+    <p>The app plays files directly when the TV can decode them. When it can’t, it asks the server to transcode, so leave transcoding allowed for the account.</p>
+    <p>If dialogue is quiet on a stereo TV because Jellyfin mixes surround down to stereo, see <a href="/guide/volume-levelling.html">Volume levelling</a>.</p>
   </main>
   <footer class="foot">
     <p class="flag">Free and open source</p>
