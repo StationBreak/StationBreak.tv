@@ -3,75 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Install | StationBreak</title>
-<meta name="description" content="Live TV channels from your own Jellyfin library, for Roku." />
-<link rel="canonical" href="https://stationbreak.tv/guide/roku/install.html" />
-<meta property="og:title" content="Install" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Live TV channels from your own Jellyfin library, for Roku." />
-<meta property="og:url" content="https://stationbreak.tv/guide/roku/install.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Install" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Install | StationBreak</title>
+  <meta name="description" content="Live TV channels from your own Jellyfin library, for Roku.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/roku/install.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/" aria-current="page">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/roku/">Guide</a><span>›</span><span>Roku</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1>Install</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Roku is an early port.</strong> Sideload the release zip onto a Roku in developer mode. You need a Jellyfin server the TV can reach. Emby and Plex are not supported on this port.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <h2>What you need</h2>
-    <ul>
-      <li>A Roku with developer mode turned on.</li>
-      <li>A <a href="https://jellyfin.org">Jellyfin</a> server. See <a href="/guide/roku/server-setup.html">Set up your server</a>.</li>
-    </ul>
-    <h2>Getting the app</h2>
-    <p>Download the zip from the <a href="https://github.com/StationBreak/StationBreak-Roku/releases">Roku GitHub releases</a> and sideload it. CI does not send a package to the Roku store. This port has no Pro purchase.</p>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/roku/">Roku</a> &nbsp;/&nbsp; <span aria-current="page">Install</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Roku &middot; Install</div>
+          <h1>Install</h1>
+          <p class="doc-lead"><strong>Roku is an early port.</strong> Sideload the release zip onto a Roku in developer mode. You need a Jellyfin server the TV can reach. Emby and Plex are not supported on this port.</p>
+          <h2>What you need</h2>
+          <ul>
+          <li>A Roku with developer mode turned on.</li>
+          <li>A <a href="https://jellyfin.org">Jellyfin</a> server. See <a href="/guide/roku/server-setup.html">Set up your server</a>.</li>
+          </ul>
+          <h2>Getting the app</h2>
+          <p>Download the zip from the <a href="https://github.com/StationBreak/StationBreak-Roku/releases">Roku GitHub releases</a> and sideload it. CI does not send a package to the Roku store. This port has no Pro purchase.</p>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

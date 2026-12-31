@@ -3,84 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Filler between shows | StationBreak</title>
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<link rel="canonical" href="https://stationbreak.tv/guide/filler.html" />
-<meta property="og:title" content="Filler between shows" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<meta property="og:url" content="https://stationbreak.tv/guide/filler.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Filler between shows" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Filler between shows | StationBreak</title>
+  <meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/filler.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1 id="filler-between-shows">Filler between shows</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Filler between shows fills the gaps between programs, like the station breaks on old TV.</strong> It’s part of Pro and starts <strong>Off</strong>. Choose it in <strong>Settings → Playback → Filler between shows</strong>.</p>
-      <table>
-        <thead><tr><th>Choice</th><th>What plays between shows</th></tr></thead>
-        <tbody>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/">Fire TV &amp; Google Play</a> &nbsp;/&nbsp; <span aria-current="page">Filler between shows</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Fire TV &amp; Google Play &middot; Filler between shows</div>
+          <h1 id="filler-between-shows">Filler between shows</h1>
+          <p class="doc-lead"><strong>Filler between shows fills the gaps between programs, like the station breaks on old TV.</strong> It’s part of Pro and starts <strong>Off</strong>. Choose it in <strong>Settings → Playback → Filler between shows</strong>.</p>
+          <div class="spec-table-wrap"><table class="spec-table">
+          <thead><tr><th scope="col">Choice</th><th scope="col">What plays between shows</th></tr></thead>
+          <tbody>
           <tr><td><strong>Off</strong></td><td>Nothing.</td></tr>
           <tr><td><strong>Station IDs</strong></td><td>The channel’s station-ID card.</td></tr>
           <tr><td><strong>Videos from a library</strong></td><td>Short videos from a library on your server.</td></tr>
           <tr><td><strong>Station IDs and videos</strong></td><td>Both.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="play-note">Google Play closed beta hides Pro for now: there is no Pro purchase or Pro feature on that build.</p>
+          </tbody>
+          </table></div>
+          <p class="play-note">Google Play closed beta hides Pro for now: there is no Pro purchase or Pro feature on that build.</p>
 
-    <ul>
-      <li><strong>Pick the videos:</strong> on the same screen, open <strong>Filler videos from</strong> and pick the library your filler videos are in. With no library chosen, no video plays.</li>
-      <li><strong>One channel only:</strong> in <strong>Channels</strong>, select the channel and choose <strong>Filler</strong>. It can follow all channels (<strong>Same as all channels</strong>) or have its own choice: Off, Station IDs, Videos from a library, or Station IDs and videos.</li>
-      <li><strong>When it starts:</strong> after a change, the app asks <strong>Refresh today’s schedule?</strong> Choose <strong>Refresh now</strong> to see it today, or <strong>Wait until 6 AM</strong>.</li>
-    </ul>
+          <ul>
+          <li><strong>Pick the videos:</strong> on the same screen, open <strong>Filler videos from</strong> and pick the library your filler videos are in. With no library chosen, no video plays.</li>
+          <li><strong>One channel only:</strong> in <strong>Channels</strong>, select the channel and choose <strong>Filler</strong>. It can follow all channels (<strong>Same as all channels</strong>) or have its own choice: Off, Station IDs, Videos from a library, or Station IDs and videos.</li>
+          <li><strong>When it starts:</strong> after a change, the app asks <strong>Refresh today’s schedule?</strong> Choose <strong>Refresh now</strong> to see it today, or <strong>Wait until 6 AM</strong>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

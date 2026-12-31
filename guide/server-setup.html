@@ -3,91 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Set up your server | StationBreak</title>
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html" />
-<meta property="og:title" content="Set up your server" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<meta property="og:url" content="https://stationbreak.tv/guide/server-setup.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Set up your server" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Set up your server | StationBreak</title>
+  <meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/server-setup.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1 id="set-up-your-server">Set up your server</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Type your server’s address, sign in, then pick the libraries that feed the channels.</strong> StationBreak needs Jellyfin 12.0 or later, Emby 4.8 or later, or Plex. It does not search the network for servers.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <h2 id="server-version">Server version</h2>
-    <p>An older Jellyfin or Emby server is refused with a message naming the version it needs. Jellyfin 10.x is not supported. The server must have finished its first-time setup.</p>
-    <h2 id="connect">Connect</h2>
-    <p>A fresh install opens on a welcome screen. Choose <strong>Get started</strong>. Type the server’s address in <strong>Server address</strong>, then choose <strong>Test</strong>. Any of these forms work:</p>
-    <ul>
-      <li>a name and port: <code>jellyfin.local:8096</code></li>
-      <li>an IP address and port: <code>192.168.1.20:8096</code></li>
-      <li>a full address with a path: <code>https://media.example.com/jellyfin</code></li>
-    </ul>
-    <p>With no <code>http://</code> or <code>https://</code>, the app tries https first and then http. See <a href="/guide/certificates.html">Certificates and http</a>. Testing the address sends no password.</p>
-    <h2 id="sign-in">Sign in</h2>
-    <p>On Jellyfin and Emby, sign in with your username and password. Jellyfin also offers <strong>Quick Connect</strong> when it is turned on in the server’s settings. Emby has no Quick Connect.</p>
-    <h3 id="plex">Plex</h3>
-    <p>Plex signs in with a code. Choose <strong>Sign in with Plex</strong>. On a phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a> and enter the code. If your account reaches more than one server, the TV asks which one to use. See <a href="/privacy/">Privacy</a>.</p>
-    <p>Only movie and TV show libraries are used. Signing out removes the sign-in from this TV, but the TV stays in your Plex device list until you remove it there. The Family Mode PIN can’t be reset from the TV on Plex.</p>
-    <p>Any account works if it is allowed to play media. The TV keeps only the sign-in token, never the password.</p>
-    <h2 id="choose-libraries">Choose libraries</h2>
-    <p>Pick which libraries feed the channels. Change the choice later from <strong>Settings → Library → Libraries</strong>. <strong>Settings → Library → Update library</strong> reads the libraries again straight away.</p>
-    <p>Channels are built from metadata: genres, ratings, studios and tags. Library names and folders don’t matter. Turn on <strong>Use my collections</strong> in <strong>Channels</strong> if you made collections on the server.</p>
-    <p><strong>Anime and age ratings.</strong> Kids channels, including <strong>Little Spirits</strong>, only air titles that carry an age rating. The AniList and AniDB plugins don’t write one to Jellyfin. Add TMDb or TVDb, then refresh the metadata.</p>
-    <h2 id="playback-and-transcoding">Playback and transcoding</h2>
-    <p>The app plays files directly when the TV can decode them. When it can’t, it asks the server to transcode, so leave transcoding allowed for the account.</p>
-    <p>If dialogue is quiet on a stereo TV because Jellyfin mixes surround down to stereo, see <a href="/guide/volume-levelling.html">Volume levelling</a>.</p>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/">Fire TV &amp; Google Play</a> &nbsp;/&nbsp; <span aria-current="page">Set up your server</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Fire TV &amp; Google Play &middot; Set up your server</div>
+          <h1 id="set-up-your-server">Set up your server</h1>
+          <p class="doc-lead"><strong>Type your server’s address, sign in, then pick the libraries that feed the channels.</strong> StationBreak needs Jellyfin 12.0 or later, Emby 4.8 or later, or Plex. It does not search the network for servers.</p>
+          <h2 id="server-version">Server version</h2>
+          <p>An older Jellyfin or Emby server is refused with a message naming the version it needs. Jellyfin 10.x is not supported. The server must have finished its first-time setup.</p>
+          <h2 id="connect">Connect</h2>
+          <p>A fresh install opens on a welcome screen. Choose <strong>Get started</strong>. Type the server’s address in <strong>Server address</strong>, then choose <strong>Test</strong>. Any of these forms work:</p>
+          <ul>
+          <li>a name and port: <code>jellyfin.local:8096</code></li>
+          <li>an IP address and port: <code>192.168.1.20:8096</code></li>
+          <li>a full address with a path: <code>https://media.example.com/jellyfin</code></li>
+          </ul>
+          <p>With no <code>http://</code> or <code>https://</code>, the app tries https first and then http. See <a href="/guide/certificates.html">Certificates and http</a>. Testing the address sends no password.</p>
+          <h2 id="sign-in">Sign in</h2>
+          <p>On Jellyfin and Emby, sign in with your username and password. Jellyfin also offers <strong>Quick Connect</strong> when it is turned on in the server’s settings. Emby has no Quick Connect.</p>
+          <h3 id="plex">Plex</h3>
+          <p>Plex signs in with a code. Choose <strong>Sign in with Plex</strong>. On a phone or computer, go to <a href="https://plex.tv/link">plex.tv/link</a> and enter the code. If your account reaches more than one server, the TV asks which one to use. See <a href="/privacy/">Privacy</a>.</p>
+          <p>Only movie and TV show libraries are used. Signing out removes the sign-in from this TV, but the TV stays in your Plex device list until you remove it there. The Family Mode PIN can’t be reset from the TV on Plex.</p>
+          <p>Any account works if it is allowed to play media. The TV keeps only the sign-in token, never the password.</p>
+          <h2 id="choose-libraries">Choose libraries</h2>
+          <p>Pick which libraries feed the channels. Change the choice later from <strong>Settings → Library → Libraries</strong>. <strong>Settings → Library → Update library</strong> reads the libraries again straight away.</p>
+          <p>Channels are built from metadata: genres, ratings, studios and tags. Library names and folders don’t matter. Turn on <strong>Use my collections</strong> in <strong>Channels</strong> if you made collections on the server.</p>
+          <p><strong>Anime and age ratings.</strong> Kids channels, including <strong>Little Spirits</strong>, only air titles that carry an age rating. The AniList and AniDB plugins don’t write one to Jellyfin. Add TMDb or TVDb, then refresh the metadata.</p>
+          <h2 id="playback-and-transcoding">Playback and transcoding</h2>
+          <p>The app plays files directly when the TV can decode them. When it can’t, it asks the server to transcode, so leave transcoding allowed for the account.</p>
+          <p>If dialogue is quiet on a stereo TV because Jellyfin mixes surround down to stereo, see <a href="/guide/volume-levelling.html">Volume leveling</a>.</p>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

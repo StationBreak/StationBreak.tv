@@ -3,87 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Certificates and http | StationBreak</title>
-<meta name="description" content="Plain http, Let’s Encrypt, and self-signed certificates." />
-<link rel="canonical" href="https://stationbreak.tv/guide/certificates.html" />
-<meta property="og:title" content="Certificates and http" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Plain http, Let’s Encrypt, and self-signed certificates." />
-<meta property="og:url" content="https://stationbreak.tv/guide/certificates.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Certificates and http" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Certificates and http | StationBreak</title>
+  <meta name="description" content="Plain http, Let’s Encrypt, and self-signed certificates.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/certificates.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Shared</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1 id="certificates-and-http">Certificates and http</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Plain http at home works. A public certificate such as Let’s Encrypt works with no extra steps.</strong> On Fire TV and Google Play, a self-signed certificate can be trusted after you check its fingerprint.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <p class="play-note">Vega OS can’t offer to trust a self-signed certificate. Roku can’t offer to trust a self-signed certificate: use a publicly trusted certificate or plain http.</p>
-    <h2 id="plain-http-at-home">Plain http at home</h2>
-    <p>On your home network, <code>http://</code> works without a prompt for private addresses, names ending in <code>.local</code> or <code>.home.arpa</code>, and single names with no dots.</p>
-    <p>The app asks <strong>Connect without encryption?</strong> before using http to any other address, and whenever it fell back from https to http. No password is sent until you choose <strong>Connect anyway</strong>.</p>
-    <h2 id="https-with-a-public-certificate">https with a public certificate</h2>
-    <p>A certificate from a public authority works with no extra steps, including Let’s Encrypt on older Fire TV models.</p>
-    <h2 id="self-signed-certificates">Self-signed certificates</h2>
-    <p>On Fire TV and Google Play, if the server signed its own certificate, the app shows <strong>Trust this server’s certificate?</strong> with the <strong>SPKI SHA-256 fingerprint</strong>. Choose <strong>Trust this certificate</strong> only if the fingerprint matches your server’s.</p>
-    <p>The fingerprint is of the certificate’s public key, so it won’t match the fingerprint a browser shows. To print it the way the TV shows it:</p>
-    <pre><code>HOST=jellyfin.local; PORT=8920
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/">Shared</a> &nbsp;/&nbsp; <span aria-current="page">Certificates and http</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Shared &middot; Certificates and http</div>
+          <h1 id="certificates-and-http">Certificates and http</h1>
+          <p class="doc-lead"><strong>Plain http at home works. A public certificate such as Let’s Encrypt works with no extra steps.</strong> On Fire TV and Google Play, a self-signed certificate can be trusted after you check its fingerprint.</p>
+          <p class="play-note">Vega OS can’t offer to trust a self-signed certificate. Roku can’t offer to trust a self-signed certificate: use a publicly trusted certificate or plain http.</p>
+          <h2 id="plain-http-at-home">Plain http at home</h2>
+          <p>On your home network, <code>http://</code> works without a prompt for private addresses, names ending in <code>.local</code> or <code>.home.arpa</code>, and single names with no dots.</p>
+          <p>The app asks <strong>Connect without encryption?</strong> before using http to any other address, and whenever it fell back from https to http. No password is sent until you choose <strong>Connect anyway</strong>.</p>
+          <h2 id="https-with-a-public-certificate">https with a public certificate</h2>
+          <p>A certificate from a public authority works with no extra steps, including Let’s Encrypt on older Fire TV models.</p>
+          <h2 id="self-signed-certificates">Self-signed certificates</h2>
+          <p>On Fire TV and Google Play, if the server signed its own certificate, the app shows <strong>Trust this server’s certificate?</strong> with the <strong>SPKI SHA-256 fingerprint</strong>. Choose <strong>Trust this certificate</strong> only if the fingerprint matches your server’s.</p>
+          <p>The fingerprint is of the certificate’s public key, so it won’t match the fingerprint a browser shows. To print it the way the TV shows it:</p>
+          <pre><code>HOST=jellyfin.local; PORT=8920
 openssl s_client -connect "$HOST:$PORT" -servername "$HOST" &lt;/dev/null 2&gt;/dev/null \
   | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der \
   | openssl dgst -sha256 -r | cut -d' ' -f1 | tr a-f A-F | fold -w4 | paste -sd' '</code></pre>
-    <p>Once trusted, the TV accepts that certificate for that server only. If the key changes, the app asks again.</p>
-    <h2 id="what-doesnt-work">What doesn’t work</h2>
-    <ul>
-      <li><strong>Your own certificate authority.</strong> A certificate signed by a private authority is refused. Use a self-signed certificate, a public one, or plain http at home.</li>
-      <li><strong>A public certificate that fails</strong> (expired, wrong name, or replaced) stops with a message. Fix it on the server.</li>
-    </ul>
+          <p>Once trusted, the TV accepts that certificate for that server only. If the key changes, the app asks again.</p>
+          <h2 id="what-doesnt-work">What doesn’t work</h2>
+          <ul>
+          <li><strong>Your own certificate authority.</strong> A certificate signed by a private authority is refused. Use a self-signed certificate, a public one, or plain http at home.</li>
+          <li><strong>A public certificate that fails</strong> (expired, wrong name, or replaced) stops with a message. Fix it on the server.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

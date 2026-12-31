@@ -3,75 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Reverse proxies | StationBreak</title>
-<meta name="description" content="Serving Jellyfin or Emby under a path, for StationBreak." />
-<link rel="canonical" href="https://stationbreak.tv/guide/reverse-proxy.html" />
-<meta property="og:title" content="Reverse proxies" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Serving Jellyfin or Emby under a path, for StationBreak." />
-<meta property="og:url" content="https://stationbreak.tv/guide/reverse-proxy.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Reverse proxies" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Reverse proxies | StationBreak</title>
+  <meta name="description" content="Serving Jellyfin or Emby under a path, for StationBreak.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/reverse-proxy.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Shared</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1 id="reverse-proxies">Reverse proxies</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Type the final address you use in a browser, including any path such as /jellyfin.</strong> The app does not follow redirects. The proxy must pass the whole server API through at that path.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <p>A Jellyfin or Emby server often sits behind Caddy, nginx or Traefik. The app works with one, including at a path such as <code>https://media.example.com/jellyfin</code>. Jellyfin’s <a href="https://jellyfin.org/docs/general/post-install/networking/">networking documentation</a> covers the proxy itself. Vega OS and Roku use Jellyfin only.</p>
-    <ul>
-      <li><strong>Type the final address.</strong> If the proxy redirects, the app stops and asks you to enter the address from the browser’s address bar after the page has loaded, without the part after the path (<code>/web/...</code>).</li>
-      <li><strong>Keep the path.</strong> The app sends every request under the path you typed.</li>
-      <li><strong>Changing the address may mean signing in again.</strong> The sign-in is tied to the host, port and path.</li>
-      <li><strong>Certificates.</strong> A public certificate such as Let’s Encrypt works with no extra steps. See <a href="/guide/certificates.html">Certificates and http</a>.</li>
-    </ul>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/">Shared</a> &nbsp;/&nbsp; <span aria-current="page">Reverse proxies</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Shared &middot; Reverse proxies</div>
+          <h1 id="reverse-proxies">Reverse proxies</h1>
+          <p class="doc-lead"><strong>Type the final address you use in a browser, including any path such as /jellyfin.</strong> The app does not follow redirects. The proxy must pass the whole server API through at that path.</p>
+          <p>A Jellyfin or Emby server often sits behind Caddy, nginx or Traefik. The app works with one, including at a path such as <code>https://media.example.com/jellyfin</code>. Jellyfin’s <a href="https://jellyfin.org/docs/general/post-install/networking/">networking documentation</a> covers the proxy itself. Vega OS and Roku use Jellyfin only.</p>
+          <ul>
+          <li><strong>Type the final address.</strong> If the proxy redirects, the app stops and asks you to enter the address from the browser’s address bar after the page has loaded, without the part after the path (<code>/web/...</code>).</li>
+          <li><strong>Keep the path.</strong> The app sends every request under the path you typed.</li>
+          <li><strong>Changing the address may mean signing in again.</strong> The sign-in is tied to the host, port and path.</li>
+          <li><strong>Certificates.</strong> A public certificate such as Let’s Encrypt works with no extra steps. See <a href="/guide/certificates.html">Certificates and http</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
