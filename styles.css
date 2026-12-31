@@ -1440,3 +1440,63 @@ picture.stan-bezel-swap { display: contents; }
   .doc-cabinet h2 { font-size: 22px; }
   .doc-cabinet h3 { font-size: 18px; }
 }
+
+/* Free and Pro comparison only. Other .spec-table layouts stay unchanged. */
+@media (max-width: 599px) {
+  .doc-cabinet .free-pro-compare {
+    position: relative;
+  }
+  .doc-cabinet .free-pro-compare,
+  .doc-cabinet .free-pro-compare tbody,
+  .doc-cabinet .free-pro-compare tr,
+  .doc-cabinet .free-pro-compare td {
+    display: block;
+    width: 100%;
+  }
+  .doc-cabinet .free-pro-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .doc-cabinet .free-pro-compare tr {
+    padding: 12px 0 14px;
+    border-bottom: 1px solid #1B463B;
+  }
+  .doc-cabinet .free-pro-compare tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .doc-cabinet .free-pro-compare td {
+    border-bottom: 0;
+    padding: 4px 14px;
+  }
+  .doc-cabinet .free-pro-compare td:first-child {
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding-bottom: 8px;
+  }
+  .doc-cabinet .free-pro-compare td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin: 6px 0 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+  .doc-cabinet .free-pro-compare td[colspan] {
+    padding-top: 12px;
+    color: var(--cream);
+  }
+}
