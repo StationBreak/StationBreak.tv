@@ -1410,6 +1410,14 @@ picture.stan-bezel-swap { display: contents; }
   color: var(--brass-hi);
   white-space: nowrap;
 }
+.doc-cabinet .anchor-alias {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+.doc-cabinet .spec-table td[colspan] {
+  color: var(--cream);
+}
 .doc-cabinet pre {
   overflow-x: auto;
   max-width: 100%;
