@@ -3,82 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Volume levelling | StationBreak</title>
-<meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<link rel="canonical" href="https://stationbreak.tv/guide/volume-levelling.html" />
-<meta property="og:title" content="Volume levelling" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Live TV channels built from your own Jellyfin, Emby or Plex library." />
-<meta property="og:url" content="https://stationbreak.tv/guide/volume-levelling.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Volume levelling" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Volume leveling | StationBreak</title>
+  <meta name="description" content="Live TV channels built from your own Jellyfin, Emby or Plex library.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/volume-levelling.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/" aria-current="page">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/">Guide</a><span>›</span><span>Fire TV &amp; Google Play</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1 id="volume-levelling">Volume levelling</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Volume levelling keeps loud and quiet shows closer in volume, so you reach for the remote less.</strong> It’s called <strong>Even out volume</strong> in the app, it’s free, and it’s on by default. To turn it off, open the guide’s menu and choose <strong>Settings → Playback → Even out volume</strong>.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <h2 id="what-it-cant-do">When it won’t change the sound</h2>
-    <p>Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD sound that the app sends straight to the TV or a receiver is passed on as it is, so it isn’t levelled. For those, use the TV’s or receiver’s own night mode or volume levelling, or choose an AAC audio track while you watch, if the show has one.</p>
-    <p>Surround sound that your TV decodes itself, and sound your server converts to stereo, are levelled as normal.</p>
-    <p class="more-flag">More details · open what you need</p>
-    <details id="what-it-does"><summary>How it works</summary><div>
-      <p>The app measures how loud the sound is as it plays. It then raises or lowers the volume slowly toward a steady level, and a peak limiter stops sudden loud sounds from clipping.</p>
-      <p>All of this happens on the TV, on the sound the TV has decoded. Nothing is sent anywhere, and your server needs no setting for it. The app does not use any loudness value from your server.</p>
-      <p>The first few seconds of a new show settle faster than the rest, so a show that starts too loud or too quiet comes into line quickly.</p>
-      <p id="turn-it-on-or-off">The choice is kept on that TV.</p>
-    </div></details>
-    <details><summary>Quiet dialogue on a stereo TV (Jellyfin)</summary><div>
-      <p>If dialogue is quiet on a stereo TV because the server mixes surround down to stereo, whoever runs the server can try Jellyfin’s <strong>Stereo downmix algorithm</strong> and <strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>. See <a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>.</p>
-      <p>These settings only change audio the server itself downmixes to stereo. They do not change audio that is played directly or decoded on the TV.</p>
-    </div></details>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/">Fire TV &amp; Google Play</a> &nbsp;/&nbsp; <span aria-current="page">Volume leveling</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Fire TV &amp; Google Play &middot; Volume leveling</div>
+          <h1 id="volume-levelling">Volume leveling</h1>
+          <p class="doc-lead"><strong>Volume leveling keeps loud and quiet shows closer in volume, so you reach for the remote less.</strong> It’s called <strong>Even out volume</strong> in the app, it’s free, and it’s on by default. To turn it off, open the guide’s menu and choose <strong>Settings → Playback → Even out volume</strong>.</p>
+          <h2 id="what-it-cant-do">When it won’t change the sound</h2>
+          <p>Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD sound that the app sends straight to the TV or a receiver is passed on as it is, so it isn’t leveled. For those, use the TV’s or receiver’s own night mode or volume leveling, or choose an AAC audio track while you watch, if the show has one.</p>
+          <p>Surround sound that your TV decodes itself, and sound your server converts to stereo, are leveled as normal.</p>
+          <p class="more-flag">More details · open what you need</p>
+          <details id="what-it-does"><summary>How it works</summary><div>
+          <p>The app measures how loud the sound is as it plays. It then raises or lowers the volume slowly toward a steady level, and a peak limiter stops sudden loud sounds from clipping.</p>
+          <p>All of this happens on the TV, on the sound the TV has decoded. Nothing is sent anywhere, and your server needs no setting for it. The app does not use any loudness value from your server.</p>
+          <p>The first few seconds of a new show settle faster than the rest, so a show that starts too loud or too quiet comes into line quickly.</p>
+          <p id="turn-it-on-or-off">The choice is kept on that TV.</p>
+          </div></details>
+          <details><summary>Quiet dialogue on a stereo TV (Jellyfin)</summary><div>
+          <p>If dialogue is quiet on a stereo TV because the server mixes surround down to stereo, whoever runs the server can try Jellyfin’s <strong>Stereo downmix algorithm</strong> and <strong>Audio boost when downmixing</strong>, in the Jellyfin dashboard under <strong>Dashboard → Playback → Transcoding</strong>. See <a href="https://jellyfin.org/docs/general/post-install/transcoding/downmix/">Jellyfin’s downmix page</a>.</p>
+          <p>These settings only change audio the server itself downmixes to stereo. They do not change audio that is played directly or decoded on the TV.</p>
+          </div></details>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

@@ -3,75 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1B19">
-<title>Set up your server | StationBreak</title>
-<meta name="description" content="Live TV channels from your own Jellyfin library, for Vega OS." />
-<link rel="canonical" href="https://stationbreak.tv/guide/vega/server-setup.html" />
-<meta property="og:title" content="Set up your server" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:description" content="Live TV channels from your own Jellyfin library, for Vega OS." />
-<meta property="og:url" content="https://stationbreak.tv/guide/vega/server-setup.html" />
-<meta property="og:site_name" content="StationBreak" />
-<meta property="og:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="twitter:image" content="https://stationbreak.tv/assets/social.png" />
-<meta property="twitter:title" content="Set up your server" />
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#091411">
+  <title>Set up your server | StationBreak</title>
+  <meta name="description" content="Live TV channels from your own Jellyfin library, for Vega OS.">
+  <link rel="canonical" href="https://stationbreak.tv/guide/vega/server-setup.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to the content</a>
-  <header class="bar">
-    <a class="brand" href="/">
-      <img src="/assets/icon.svg" alt="" width="36" height="36">
-      <span class="wordmark">StationBreak</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="/guide/">Guide</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </nav>
-  </header>
-<div class="switch-wrap"><div class="switch">
-  <span class="lbl">Your device</span>
-  <nav class="tabs" aria-label="Choose your device">
-    <a href="/guide/">Fire TV &amp; Google Play</a>
-    <a href="/guide/vega/" aria-current="page">Vega OS <span class="badge">Early port</span></a>
-    <a href="/guide/roku/">Roku <span class="badge">Early port</span></a>
-  </nav>
-</div></div>
-  <main id="content" class="doc wide">
-    <p class="plat-crumb"><a href="/guide/vega/">Guide</a><span>›</span><span>Vega OS</span></p>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-    <h1>Set up your server</h1>
-    <div class="bluf">
-      <p class="bluf-label">Bottom line</p>
-      <p><strong>Type your Jellyfin address, sign in, then pick libraries.</strong> Vega OS talks to Jellyfin only.</p>
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="StationBreak home">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="180" height="46">
+      </a>
+      <nav class="console-nav" aria-label="Primary">
+        <div class="nav-keys">
+          <a href="/guide/" class="active" aria-current="page">Guide</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <a class="nav-amber-btn" href="https://www.amazon.com/dp/B0HSKSTF84">Get on Amazon</a>
+      </nav>
     </div>
-    <h2>Connect</h2>
-    <p>Choose <strong>Get started</strong>, type the server address, then <strong>Test</strong>. The app does not search the network. A name and port, an IP and port, or a full address with a path all work.</p>
-    <p>Vega OS can’t offer to trust a self-signed certificate. Use a publicly trusted certificate, or plain http at home. See <a href="/guide/certificates.html">Certificates and http</a>.</p>
-    <h2>Sign in</h2>
-    <p>Sign in with your Jellyfin username and password, or with <strong>Quick Connect</strong> when it is turned on.</p>
-    <h2>Choose libraries</h2>
-    <p>Pick the libraries that feed the channels. Change them later in <strong>Settings → Libraries</strong>. <strong>Update library</strong> reads them again now.</p>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="subpage-wrap">
+      <div class="wrap subpage-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/guide/">Guide</a> &nbsp;/&nbsp; <a href="/guide/vega/">Vega OS</a> &nbsp;/&nbsp; <span aria-current="page">Set up your server</span></nav>
+        <article class="bakelite-panel doc-cabinet">
+          <div class="dial-plate">Vega OS &middot; Set up your server</div>
+          <h1>Set up your server</h1>
+          <p class="doc-lead"><strong>Type your Jellyfin address, sign in, then pick libraries.</strong> Vega OS talks to Jellyfin only.</p>
+          <h2>Connect</h2>
+          <p>Choose <strong>Get started</strong>, type the server address, then <strong>Test</strong>. The app does not search the network. A name and port, an IP and port, or a full address with a path all work.</p>
+          <p>Vega OS can’t offer to trust a self-signed certificate. Use a publicly trusted certificate, or plain http at home. See <a href="/guide/certificates.html">Certificates and http</a>.</p>
+          <h2>Sign in</h2>
+          <p>Sign in with your Jellyfin username and password, or with <strong>Quick Connect</strong> when it is turned on.</p>
+          <h2>Choose libraries</h2>
+          <p>Pick the libraries that feed the channels. Change them later in <strong>Settings → Libraries</strong>. <strong>Update library</strong> reads them again now.</p>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="foot">
-    <p class="flag">Free and open source</p>
-    <p>
-      <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a> ·
-      <a href="/guide/">Guide</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
-    </p>
-    <p class="small">StationBreak is released under the GNU GPL. It plays only your own media from your own Jellyfin, Emby or Plex server.</p>
-    <p class="small">StationBreak is a trade name of Test Pattern Labs LLC.</p>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/wordmark-on-ink.svg" alt="StationBreak" width="149" height="38">
+        <p>Free and open source under the GNU GPLv3. Plays only your own media from your own Jellyfin, Emby, or Plex server. StationBreak is a trade name of Test Pattern Labs LLC.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guide/">Guide</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="https://github.com/StationBreak/stationbreaktv">GitHub</a>
+        <a href="mailto:support@stationbreak.tv">support@stationbreak.tv</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
