@@ -1292,6 +1292,21 @@ picture.stan-bezel-swap { display: contents; }
 
   .subpage-wrap { padding: 24px 0 48px; }
   .device-console { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .device-console .device-dial-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .device-console .device-keys {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .device-console .device-key {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
   .manual-hero { flex-direction: column-reverse; align-items: flex-start; padding: 24px 20px; gap: 18px; }
   .manual-hero img { height: 112px; }
   .manual-section { padding: 22px 18px; }
