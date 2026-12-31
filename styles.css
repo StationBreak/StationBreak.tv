@@ -1500,3 +1500,15 @@ picture.stan-bezel-swap { display: contents; }
     color: var(--cream);
   }
 }
+
+/* Support page only. Guide articles keep .doc-cabinet h1 sizing. */
+.support-cabinet .support-stage h1 {
+  font-size: 54px;
+  margin: 0;
+}
+.support-cabinet .support-actions {
+  margin-bottom: 26px;
+}
+@media (max-width: 900px) {
+  .support-cabinet .support-stage h1 { font-size: 34px; }
+}
