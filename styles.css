@@ -1501,6 +1501,15 @@ picture.stan-bezel-swap { display: contents; }
   }
 }
 
+/* Privacy and Terms only. Other .doc-cabinet pages stay unchanged. */
+.legal-cabinet {
+  overflow-wrap: anywhere;
+}
+.legal-cabinet h1,
+.legal-cabinet h2 {
+  scroll-margin-top: 18px;
+}
+
 /* Support page only. Guide articles keep .doc-cabinet h1 sizing. */
 .support-cabinet .support-stage h1 {
   font-size: 54px;
